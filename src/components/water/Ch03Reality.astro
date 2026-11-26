@@ -1,0 +1,79 @@
+---
+// 03 · In Reality. Prose word for word from the revised draft, with the
+// draft's two charts redrawn as static SVG (wide + narrow drawings).
+import Figure from './charts/Figure.astro';
+import HBars from './charts/HBars.astro';
+import { villageTests, allThree2022, functionalityByState } from '../../data/water';
+
+const testRows = villageTests.map((r) => ({
+  key: r.slug,
+  label: r.test,
+  value: r.pct,
+  valueText: `${r.pct.toFixed(1)}%`,
+  highlight: r.slug === 'quality',
+}));
+const refWide = { value: allThree2022.pct, lines: [`${allThree2022.label}: ${allThree2022.pct}%`] };
+const refNarrow = { value: allThree2022.pct, lines: ['All three at once, 2022', `(Har Ghar Jal villages): ${allThree2022.pct}%`] };
+const testsAria = 'Even in villages reported fully tapped, each test drops more homes';
+
+const stateRows = functionalityByState.map((r) => ({
+  key: r.s,
+  label: r.s,
+  value: r.f,
+  valueText: `${r.f.toFixed(1)}%`,
+  highlight: r.s === 'India',
+}));
+const statesAria = 'Tap functionality by state, 2024';
+---
+
+<section id="ch03" class="wop-ch wop-ch--alt" data-screen-label="03 In Reality" aria-labelledby="ch03-h">
+  <div class="wop-wrap">
+    <header class="wop-head wop-rv" data-reveal>
+      <span class="wop-eyebrow">03</span>
+      <h2 id="ch03-h" class="wop-h2">In Reality</h2>
+    </header>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The paper counts taps, and by its own count it is winning. On 25 November 2026 the mission’s dashboard showed 82.67% of rural homes with a tap connection, up from 16.72% at launch (<a href="https://ejalshakti.gov.in/jjmreport/JJMIndia.aspx" target="_blank" rel="noopener">JJM dashboard</a>). It shows no litres and no hours. The one page that does report litres per person, a sensor pilot in Gujarat, reads 0 to 1 on every row, which looks like a dead feed rather than a drought (<a href="https://ejalshakti.gov.in/jjmreport/Iot/IoTMonitoring.aspx" target="_blank" rel="noopener">IoT pilot page</a>).</p>
+      <p class="wop-rv" data-reveal>The government did send surveyors. Its 2024 Functionality Assessment visited 19,812 villages, but only villages the states had already reported as fully tapped. In 411 of them the surveyors found no taps at all, and those villages were dropped (<a href="https://jaljeevanmission.gov.in/sites/default/files/2025-12/FHTC_National%20Report%202024.pdf" target="_blank" rel="noopener">2024 national report</a>). Its headline, “76% functional”, is the lowest of three separate scores (water on schedule, enough of it, safe to drink), not the share of homes that get all three; the report says its sample cannot tell which homes do. The 2022 round did count homes meeting all three, and found 62% (<a href="https://jaljeevanmission.gov.in/sites/default/files/2022-10/national_report_of_functionality_assessment_2022.pdf" target="_blank" rel="noopener">2022 national report</a>). In Rajasthan’s surveyed villages, about a quarter of homes got under 40 litres per person a day (<a href="https://jaljeevanmission.gov.in/sites/default/files/2025-12/FHTC_Rajasthan_State%20Report.pdf" target="_blank" rel="noopener">Rajasthan report</a>).</p>
+    </div>
+
+    <Figure
+      id="fig-tests"
+      title="Even in villages reported fully tapped, each test drops more homes"
+      sub="Share of households passing each test, 2024 Functionality Assessment (villages reported fully tapped)"
+      note="The government’s 76% headline is the lowest of the three scored tests, not the share passing all three."
+      source="JJM Functionality Assessment 2024 (national report, s.4.7) and 2022 · households in villages reported Har Ghar Jal"
+      table={{
+        caption: 'Share of households passing each test, 2024, with the 2022 all-three reference',
+        head: ['Test', 'Households passing'],
+        rows: [...villageTests.map((r) => [r.test, `${r.pct.toFixed(1)}%`]), [allThree2022.label, `${allThree2022.pct}%`]],
+      }}
+    >
+      <HBars cls="v-wide" rows={testRows} max={100} width={720} mode="side" labelW={232} font={14} barH={24} gap={14} ref={refWide} ariaLabel={testsAria} />
+      <HBars cls="v-narrow" rows={testRows} max={100} width={340} mode="stack" valueW={50} font={12.5} barH={16} gap={12} ref={refNarrow} ariaLabel={testsAria} />
+    </Figure>
+
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The auditors went further than the surveyors. In Maharashtra, CAG found 27.74 lakh private taps counted as the mission’s own, which put real coverage at 69% against a reported 85% (<a href="https://cag.gov.in/uploads/download_audit_report/2026/6.-Executive-Summary-06a50a878c80396.60451856.pdf" target="_blank" rel="noopener">CAG Maharashtra</a>). In Chhattisgarh, a village was certified with 214 of its 366 connections built (<a href="https://cag.gov.in/uploads/download_audit_report/2026/13_Chapter-IV-06a5617b51d8af0.72062812.pdf" target="_blank" rel="noopener">CAG Chhattisgarh</a>). In Palamu, Jharkhand, a survey of 2,892 homes in villages listed as covered found taps in 14% and running water in 3% (<a href="https://www.context.news/socioeconomic-inclusion/modis-ambitious-water-scheme-fails-to-quench-indias-thirst" target="_blank" rel="noopener">Context</a>).</p>
+    </div>
+
+    <Figure
+      id="fig-states"
+      title="Tap functionality runs from 96% in Ladakh to 14% at the bottom"
+      sub="Households in villages reported fully tapped, 2024: lowest of the regularity, quantity and quality scores"
+      source="JJM Functionality Assessment 2024, national report, Table 6 · 34 States/UTs + India"
+      table={{
+        caption: 'Tap functionality by state, 2024',
+        head: ['State or UT', 'Functional'],
+        rows: functionalityByState.map((r) => [r.s, `${r.f.toFixed(1)}%`]),
+      }}
+    >
+      <HBars cls="v-wide" rows={stateRows} max={100} width={720} mode="side" labelW={196} font={13} barH={13} gap={6} ariaLabel={statesAria} />
+      <HBars cls="v-narrow" rows={stateRows} max={100} width={340} mode="side" labelW={146} valueW={44} font={12} barH={12} gap={6} ariaLabel={statesAria} />
+    </Figure>
+
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The water that does arrive is not always safe. In a trial in Rayagada, Odisha, published in 2026, 67% of tap samples in the villages that got no chlorination carried E. coli (<a href="https://www.gramvikas.org/wp-content/uploads/2026/05/In-line-chlorination-for-drinking-water-in-rural-Odisha-India-A-randomized-controlled-implementation-trial.pdf" target="_blank" rel="noopener">Gram Vikas trial</a>). And the walk has hardly gone away: the share of rural women aged 15 to 59 who collect water was 12.8% in 2019 and 12.9% in 2024, though those who still do spend a little less time at it (<a href="https://www.policyedge.in/p/how-piped-water-is-changing-the-time-use-patterns-of-rural-women" target="_blank" rel="noopener">The Policy Edge</a>). No independent study has yet isolated what the mission did to health, schooling or women’s time. The tap is on the wall. Whether the water comes through it is still nobody’s number.</p>
+    </div>
+  </div>
+</section>

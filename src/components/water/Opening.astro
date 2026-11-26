@@ -1,0 +1,101 @@
+---
+// Opening · a thousand drops. Kept from the original chapter 01 ("The scale",
+// ported from "Water on Paper.dc.html" lines 91–127) as a short opener for the
+// Nov 2026 revision: the drops grid, its legend and the USGS paragraph stay;
+// the global 1-in-4 / 1-in-2 stats, the bridge paragraph and the ten-country
+// freshwater bars were cut (the revision drops the global thread).
+// The earth grid (#wop_earth) is built/filled by the script below, fired by
+// the shared engine's `essay:reveal` event (data-reveal-hook on the host).
+---
+
+<section id="opening" data-screen-label="Opening" style="padding:clamp(80px,12vh,150px) var(--gut)">
+  <div style="max-width:var(--maxw);margin:0 auto">
+    <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(40px,6vh,72px)">
+      <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:0 0 .4em;max-width:18ch">Almost none of Earth’s water is ours to drink.</h2>
+      <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">Picture all the water on Earth as <em style="font-family:var(--serif);font-style:italic;color:var(--water-deep)">a thousand drops</em>. Here is where every one of them sits.</p>
+    </div>
+
+    <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)">
+      <div id="wop_earth" data-reveal-hook aria-hidden="true" style="display:grid;grid-template-columns:repeat(40,1fr);gap:clamp(2px,0.5vw,5px);max-width:720px"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:26px;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)">
+        <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:11px;height:11px;border-radius:50%;background:var(--paper-edge)"></i> Saltwater — 975 drops</span>
+        <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:11px;height:11px;border-radius:50%;background:var(--water-light)"></i> Ice &amp; glaciers — ~17</span>
+        <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:11px;height:11px;border-radius:50%;background:var(--water)"></i> Fresh groundwater — ~7</span>
+        <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:11px;height:11px;border-radius:50%;background:var(--clay)"></i> Surface water we can reach — under&nbsp;1</span>
+      </div>
+    </div>
+
+    <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-top:clamp(40px,6vh,64px)">
+        <p style="font-size:1.12rem;margin:0">Of every thousand drops, about <strong>975</strong> are salt. Another <strong>17</strong> are frozen into ice caps and glaciers; roughly <strong>7</strong> more sit underground, much of it too deep or too old to lift. That leaves <strong style="color:var(--clay)">less than a single drop</strong> — the rivers and lakes we can actually reach — to carry almost all of human life.<button class="cite" data-src="U.S. Geological Survey — Earth’s water: ~97.5% is saline. Of the 2.5% that is fresh, ~68.7% is ice &amp; glaciers, ~30% is groundwater, and under 1% is liquid surface water." data-url="https://www.usgs.gov/water-science-school/science/where-earths-water" aria-label="Source" style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid var(--water-deep);border-radius:50%;font-family:var(--mono);font-size:9px;color:var(--water-deep);vertical-align:super;margin-left:3px;line-height:1">i</button></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Earth grid — port of the prototype's buildEarth()/fillEarth()
+  // ("Water on Paper.dc.html" logic class, lines ~849–873).
+  import { earthGrid } from '../../data/water';
+
+  const host = document.getElementById('wop_earth');
+  const reduce =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* buildEarth() — 1000 dots, each with a random 0–0.6 s transition delay
+   * so the fill shimmers in; reduced motion drops the transitions entirely. */
+  function buildEarth(): void {
+    if (!host || host.dataset.built) return;
+    host.dataset.built = '1';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < earthGrid.total; i++) {
+      const d = document.createElement('span');
+      d.style.cssText =
+        'aspect-ratio:1;border-radius:50%;background:var(--paper-edge);' +
+        (reduce
+          ? ''
+          : 'transition:background .6s ease,transform .6s ease;transition-delay:' +
+            (Math.random() * 0.6).toFixed(2) +
+            's');
+      frag.appendChild(d);
+    }
+    host.appendChild(frag);
+  }
+
+  /* fillEarth() — paint the LAST 25 dots from the end backwards:
+   *   1 drop   — accessible surface freshwater (rivers, lakes) → var(--clay), scale 1.35
+   *   ~7 drops — fresh groundwater, much of it deep            → var(--water), scale 1.08
+   *   ~17 drops — locked in ice caps & glaciers                → var(--water-light)
+   * The other ~975 stay grey — saltwater.
+   * Normally waits the prototype's 420 ms beat; reduced motion fills instantly. */
+  function fillEarth(): void {
+    if (!host || host.dataset.filled) return;
+    host.dataset.filled = '1';
+    const dots = host.children;
+    const total = dots.length;
+    const paint = (from: number, count: number, bg: string, scale: number) => {
+      for (let i = 0; i < count; i++) {
+        const d = dots[total - 1 - from - i] as HTMLElement | undefined;
+        if (d) {
+          d.style.background = bg;
+          if (scale) d.style.transform = 'scale(' + scale + ')';
+        }
+      }
+    };
+    const run = () => {
+      let from = 0;
+      for (const f of earthGrid.fills) {
+        paint(from, f.count, f.bg, f.scale);
+        from += f.count;
+      }
+    };
+    if (reduce) run();
+    else setTimeout(run, earthGrid.delayMs);
+  }
+
+  if (host) {
+    buildEarth();
+    host.addEventListener('essay:reveal', fillEarth, { once: true });
+    // If the engine revealed the host before this listener attached
+    // (reduced-motion immediate show / bundle order), fill now.
+    if (host.dataset.shown) fillEarth();
+  }
+</script>

@@ -1,6 +1,9 @@
 ---
-// 06 — Neer, know your water. Ported from "Water on Paper.dc.html"
-// lines 370–433; the {{ neerMini }} widget reconstructs neerMiniEl()
+// 07 — Neer, know your water (chapter 06 before the Nov 2026 revision).
+// Ported from "Water on Paper.dc.html" lines 370–433. The revision adds each
+// state's 2024 tap-functionality score (FA 2024, Table 6; Delhi is urban and
+// not surveyed) and a direct "read your village's last test" link to JJM
+// Citizen Corner. The {{ neerMini }} widget reconstructs neerMiniEl()
 // (logic class) as static markup over `states`, the <select> maps
 // {{ stateOptions }}, and the detail panel is server-rendered for the
 // default selection (selNeer:"MP"), then updated client-side by the
@@ -13,15 +16,17 @@ import {
   stressLabel,
   stressColor,
   regionStressLine,
+  functionalityLine,
+  reportUrls,
 } from '../../data/water';
 
 const sel = stateByAb(defaultNeer);
 ---
 
-<section id="ch06" data-screen-label="06 Neer" style="padding:clamp(80px,12vh,150px) var(--gut);background:var(--paper-2)">
+<section id="ch07" data-screen-label="07 Neer" style="padding:clamp(80px,12vh,150px) var(--gut);background:var(--paper-2)">
   <div style="max-width:var(--maxw);margin:0 auto">
     <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(36px,5vh,60px)">
-      <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>06 — From reading to knowing</span>
+      <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>07 — From reading to knowing</span>
       <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em">Neer — know your water.</h2>
       <p style="font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45;color:var(--ink)">Awareness has to land somewhere local. <em style="font-family:var(--serif);font-style:italic;color:var(--water-deep)">Neer</em> — नीर, the word for water that carries across the languages where it’s scarcest — lets you pick a state and see what’s actually in the water, how stressed the source is, and what to do about it. <strong>That’s the point:</strong> it turns a national statistic into your street.</p>
     </div>
@@ -68,6 +73,8 @@ const sel = stateByAb(defaultNeer);
             ))}
           </div></div>
           <div style="padding:13px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:12px"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Stress</div><span id="wop_neer_pill" style={`display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;padding:5px 12px;border-radius:30px;color:var(--paper);background:${stressColor(sel.stress)}`}><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--paper);opacity:.85"></span><span id="wop_neer_lbl">{stressLabel(sel.stress)}</span></span></div>
+          <div style="padding:13px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px">Taps that work, 2024</div><div id="wop_neer_func" style="font-size:1.02rem;font-variant-numeric:tabular-nums">{functionalityLine(sel.ab)}</div><div style="font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--ink-faint);margin-top:4px">Lowest of the regularity, quantity and quality scores, in villages reported fully tapped (<a href={reportUrls.fa2024} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">FA 2024, Table 6</a>)</div></div>
+          <div style="padding:13px 0;border-top:1px solid var(--rule)"><a href={reportUrls.citizenCorner} target="_blank" rel="noopener" style="font-family:var(--sans);font-weight:600;font-size:.98rem;border-bottom:1px solid var(--rule)">Read your village’s last test on JJM Citizen Corner ↗</a></div>
           <div style="margin-top:16px;background:var(--paper-2);border-radius:8px;padding:16px 18px"><span style="font-family:var(--sans);font-weight:600;color:var(--water-deep)">On the ground → </span><span id="wop_neer_note" style="font-size:.96rem;line-height:1.5;color:var(--ink-soft)">{sel.note}</span></div>
         </div>
       </div>
@@ -124,6 +131,7 @@ const sel = stateByAb(defaultNeer);
     stressLabel,
     stressColor,
     regionStressLine,
+    functionalityLine,
   } from '../../data/water';
 
   const map = document.getElementById('wop_neer_map');
@@ -137,6 +145,7 @@ const sel = stateByAb(defaultNeer);
     const pill = el('wop_neer_pill');
     const lbl = el('wop_neer_lbl');
     const note = el('wop_neer_note');
+    const func = el('wop_neer_func');
 
     const select = (ab: string): void => {
       const n = stateByAb(ab);
@@ -162,6 +171,7 @@ const sel = stateByAb(defaultNeer);
       if (pill) pill.style.background = stressColor(n.stress);
       if (lbl) lbl.textContent = stressLabel(n.stress);
       if (note) note.textContent = n.note;
+      if (func) func.textContent = functionalityLine(n.ab);
     };
 
     map.addEventListener('click', (e) => {

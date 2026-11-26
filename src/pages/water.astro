@@ -2,37 +2,46 @@
 import Base from '../layouts/Base.astro';
 import '../styles/essay.css';
 import Hero from '../components/water/Hero.astro';
-import Ch01Scale from '../components/water/Ch01Scale.astro';
-import Ch02Promise from '../components/water/Ch02Promise.astro';
-import Ch03WrongSide from '../components/water/Ch03WrongSide.astro';
-import Ch04India from '../components/water/Ch04India.astro';
-import Ch05Wound from '../components/water/Ch05Wound.astro';
-import Ch06Neer from '../components/water/Ch06Neer.astro';
-import Ch07Reckoning from '../components/water/Ch07Reckoning.astro';
-import Ch08Levers from '../components/water/Ch08Levers.astro';
+import Opening from '../components/water/Opening.astro';
+import Ch01Smell from '../components/water/Ch01Smell.astro';
+import Ch02OnPaper from '../components/water/Ch02OnPaper.astro';
+import Ch03Reality from '../components/water/Ch03Reality.astro';
+import Ch04Bad from '../components/water/Ch04Bad.astro';
+import Ch05Good from '../components/water/Ch05Good.astro';
+import Ch06HowWeKnow from '../components/water/Ch06HowWeKnow.astro';
+import Ch07Neer from '../components/water/Ch07Neer.astro';
+import Ch08Act from '../components/water/Ch08Act.astro';
+import EndMatter from '../components/water/EndMatter.astro';
 import EssayFooter from '../components/water/EssayFooter.astro';
 
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site ? new URL(`${base}water/`, Astro.site).href : `${base}water/`;
 
+// Nov 2026 revision: the chapters follow the revised draft's sections in
+// order, with Neer (the tool) placed before the levers. A short 1,000-drops
+// opener (#opening) precedes chapter 01; the Ledger and Sources close it.
 const chapters = [
-  { id: 'ch01', n: '01', title: 'The scale' },
-  { id: 'ch02', n: '02', title: 'On paper' },
-  { id: 'ch03', n: '03', title: 'The wrong side' },
-  { id: 'ch04', n: '04', title: 'India' },
-  { id: 'ch05', n: '05', title: 'The wound' },
-  { id: 'ch06', n: '06', title: 'Neer — the tool' },
-  { id: 'ch07', n: '07', title: 'The reckoning' },
-  { id: 'ch08', n: '08', title: 'The levers' },
+  { id: 'ch01', n: '01', title: 'The Smell in the Tap' },
+  { id: 'ch02', n: '02', title: 'On Paper' },
+  { id: 'ch03', n: '03', title: 'In Reality' },
+  { id: 'ch04', n: '04', title: 'The Bad' },
+  { id: 'ch05', n: '05', title: 'The Good' },
+  { id: 'ch06', n: '06', title: 'How We Know' },
+  { id: 'ch07', n: '07', title: 'Neer — the tool' },
+  { id: 'ch08', n: '08', title: 'What We Can Do' },
+  { id: 'ledger', n: '—', title: 'The Ledger and sources' },
 ];
+
+const description =
+  'India’s water paper counts the tap it fits and the village that signs for it. It does not measure the water that comes out.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Water on Paper',
   url: canonical,
-  description:
-    'On paper, water is a human right. In reality, where you’re born decides how much reaches you — and whether it’s safe when it arrives.',
+  description,
+  dateModified: '2026-11-26',
   inLanguage: 'en',
   image: Astro.site ? new URL(`${base}og/water.png`, Astro.site).href : `${base}og/water.png`,
   isPartOf: {
@@ -45,9 +54,9 @@ const jsonLd = {
 
 <Base
   title="Water on Paper — essay one of the On Paper series"
-  description="On paper, water is a human right. In reality, where you’re born decides how much reaches you — and whether it’s safe when it arrives."
+  description={description}
   ogImage="og/water.png"
-  ogImageAlt="Water on Paper — essay one. On paper a human right; in reality a queue, a tanker, a boil-water notice."
+  ogImageAlt="Water on Paper — essay one of the On Paper series."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
@@ -97,14 +106,16 @@ const jsonLd = {
 
   <main id="wop-top" style="position:relative;z-index:1">
     <Hero />
-    <Ch01Scale />
-    <Ch02Promise />
-    <Ch03WrongSide />
-    <Ch04India />
-    <Ch05Wound />
-    <Ch06Neer />
-    <Ch07Reckoning />
-    <Ch08Levers />
+    <Opening />
+    <Ch01Smell />
+    <Ch02OnPaper />
+    <Ch03Reality />
+    <Ch04Bad />
+    <Ch05Good />
+    <Ch06HowWeKnow />
+    <Ch07Neer />
+    <Ch08Act />
+    <EndMatter />
     <EssayFooter />
   </main>
 </Base>

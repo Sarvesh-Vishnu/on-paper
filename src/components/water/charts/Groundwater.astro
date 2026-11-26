@@ -1,0 +1,60 @@
+---
+// Over-exploited groundwater units, 2004–2025, with the 2017 method change
+// and the 2023 Tamil Nadu redraw marked, and the excluding-Tamil-Nadu
+// shares as hollow points. Static SVG, drawn at the given width.
+import { overExploited, overExploitedExTN, groundwaterMarks } from '../../../data/water';
+
+interface Props {
+  width: number;
+  narrow?: boolean;
+  ariaLabel: string;
+  cls: string;
+}
+const { width, narrow = false, ariaLabel, cls } = Astro.props;
+
+const font = narrow ? 12 : 13;
+const height = narrow ? 270 : 330;
+const x0 = 34;
+const x1 = width - 14;
+const y0 = 46;
+const yb = height - 30;
+const x = (yr: number) => x0 + ((yr - 2004) / (2025 - 2004)) * (x1 - x0);
+const y = (v: number) => yb - (v / 20) * (yb - y0);
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const path = overExploited.map((r, i) => `${i === 0 ? 'M' : 'L'}${r1(x(r.year))},${r1(y(r.pct))}`).join(' ');
+const ticks = [0, 5, 10, 15, 20];
+const xLabels = narrow ? [2004, 2009, 2013, 2017, 2022, 2025] : overExploited.map((r) => r.year);
+const peak = overExploited.find((r) => r.year === 2017)!;
+const last = overExploited[overExploited.length - 1]!;
+const extnFirst = overExploitedExTN[0]!;
+// Narrow: the two event labels would collide on one line, so stack them.
+const markY = (i: number) => (narrow ? y0 - 26 + i * 14 : y0 - 14);
+---
+
+<svg class={cls} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
+  {ticks.map((v) => (
+    <g>
+      <line class="m-grid" x1={x0} x2={x1} y1={r1(y(v))} y2={r1(y(v))} />
+      <text class="t-ax" x={x0 - 6} y={r1(y(v) + 4)} text-anchor="end" font-size={font - 1}>{v === 20 ? '20%' : v}</text>
+    </g>
+  ))}
+  {groundwaterMarks.map((m, i) => (
+    <g>
+      <line class="m-ref" x1={r1(x(m.year))} x2={r1(x(m.year))} y1={markY(i) + 4} y2={yb} />
+      <text class="t-note" x={r1(x(m.year) - 4)} y={markY(i)} text-anchor="end" font-size={font - 1}>{m.label}</text>
+    </g>
+  ))}
+  <path class="m-line" d={path} />
+  {overExploited.map((r) => (
+    <circle class="m-dot" cx={r1(x(r.year))} cy={r1(y(r.pct))} r="3.6" />
+  ))}
+  {overExploitedExTN.map((r) => (
+    <circle class="m-hollow" cx={r1(x(r.year))} cy={r1(y(r.pct))} r="4.2" />
+  ))}
+  <text class="t-val" x={r1(x(peak.year) + 8)} y={r1(y(peak.pct) - 8)} font-size={font}>{peak.pct}%</text>
+  <text class="t-val" x={r1(x(last.year))} y={r1(y(last.pct) - 11)} text-anchor="end" font-size={font}>{last.pct}%</text>
+  <text class="t-lab" x={r1(x(extnFirst.year) - 8)} y={r1(y(extnFirst.pct) + 20)} text-anchor="end" font-size={font}>Excluding Tamil Nadu</text>
+  {xLabels.map((yr) => (
+    <text class="t-ax" x={r1(x(yr))} y={yb + 18} text-anchor="middle" font-size={font - 1}>{yr}</text>
+  ))}
+</svg>

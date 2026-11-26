@@ -1,0 +1,83 @@
+---
+// Horizontal bar chart, drawn once per layout. Static SVG: no script.
+// `mode: 'side'` puts each label left of its bar; `mode: 'stack'` puts it
+// on its own line above the bar (for narrow screens and long labels).
+// `ghost` draws a dashed outline bar behind the filled one (e.g. deaths
+// reviewed, behind deaths linked).
+export interface BarRow {
+  key: string;
+  label: string;
+  value: number;
+  valueText: string;
+  ghost?: number;
+  highlight?: boolean;
+}
+interface Props {
+  rows: BarRow[];
+  max: number;
+  width: number;
+  mode: 'side' | 'stack';
+  labelW?: number;
+  valueW?: number;
+  barH?: number;
+  gap?: number;
+  font?: number;
+  ref?: { value: number; lines: string[] };
+  ariaLabel: string;
+  cls: string;
+}
+const {
+  rows,
+  max,
+  width,
+  mode,
+  labelW = 0,
+  valueW = 56,
+  barH = 20,
+  gap = 12,
+  font = 13,
+  ref,
+  ariaLabel,
+  cls,
+} = Astro.props;
+
+const top = ref ? 10 : 0;
+const x0 = mode === 'side' ? labelW : 0;
+const plotW = width - x0 - valueW;
+const x = (v: number) => x0 + (v / max) * plotW;
+const labelH = mode === 'stack' ? font + 7 : 0;
+const rowH = labelH + barH + gap;
+const plotBottom = top + rows.length * rowH - gap;
+const refLineH = font + 4;
+const height = Math.ceil(plotBottom + (ref ? 14 + ref.lines.length * refLineH : 4));
+const r1 = (n: number) => Math.round(n * 10) / 10;
+---
+
+<svg class={cls} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
+  {ref && (
+    <line class="m-ref" x1={r1(x(ref.value))} x2={r1(x(ref.value))} y1={top - 8} y2={plotBottom + 6} />
+  )}
+  <line class="m-base" x1={x0} x2={x0} y1={top - 2} y2={plotBottom + 2} />
+  {rows.map((r, i) => {
+    const y = top + i * rowH;
+    const by = y + labelH;
+    const end = Math.max(r.value, r.ghost ?? 0);
+    return (
+      <g>
+        {mode === 'side' ? (
+          <text class:list={['t-lab', r.highlight && 'is-hi']} x={x0 - 8} y={r1(by + barH / 2 + font * 0.36)} text-anchor="end" font-size={font}>{r.label}</text>
+        ) : (
+          <text class:list={['t-lab', r.highlight && 'is-hi']} x={0} y={r1(y + font)} font-size={font}>{r.label}</text>
+        )}
+        {r.ghost !== undefined && (
+          <rect class="m-ghost" x={x0 + 0.5} y={by + 0.5} width={r1(x(r.ghost) - x0 - 1)} height={barH - 1} />
+        )}
+        <rect class:list={['m-bar', r.highlight && 'is-hi']} x={x0} y={by} width={r1(Math.max(1, x(r.value) - x0))} height={barH} />
+        <text class="t-val" x={r1(x(end) + 6)} y={r1(by + barH / 2 + font * 0.36)} font-size={font - 1}>{r.valueText}</text>
+      </g>
+    );
+  })}
+  {ref && ref.lines.map((line, k) => (
+    <text class="t-note" x={r1(x(ref.value))} y={r1(plotBottom + 14 + (k + 1) * refLineH - 4)} text-anchor="middle" font-size={font - 1.5}>{line}</text>
+  ))}
+</svg>

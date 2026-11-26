@@ -1,0 +1,34 @@
+---
+// A figure in the essay's own language: the finding as the title, a
+// subtitle that says what is measured, the drawing (slot), an optional
+// note, the source line, and a visually hidden data table for screen
+// readers (the SVGs carry role="img" + aria-label).
+interface Props {
+  id?: string;
+  title: string;
+  sub: string;
+  note?: string;
+  source: string;
+  table: { caption: string; head: string[]; rows: (string | number)[][] };
+}
+const { id, title, sub, note, source, table } = Astro.props;
+---
+
+<figure class="wop-fig wop-rv" data-reveal id={id}>
+  <figcaption>
+    <p class="wop-fig-title">{title}</p>
+    <p class="wop-fig-sub">{sub}</p>
+  </figcaption>
+  <slot />
+  {note && <p class="wop-fig-note">{note}</p>}
+  <p class="wop-fig-src">Source: {source}</p>
+  <table class="sr-only">
+    <caption>{table.caption}</caption>
+    <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>
+      {table.rows.map((r) => (
+        <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>
+      ))}
+    </tbody>
+  </table>
+</figure>

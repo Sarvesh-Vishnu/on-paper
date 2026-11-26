@@ -96,7 +96,7 @@ const VARIANTS = {
       { t: 'Paper' },
     ],
     titleSize: 96,
-    sub: ['On paper, a human right. In reality:', 'a queue, a tanker, a boil-water notice.'],
+    sub: ['The paper counts the tap.', 'Nobody counts the water.'],
   },
   'source-to-tap.png': {
     eyebrow: 'COMPANION TOOL · WATER ON PAPER',

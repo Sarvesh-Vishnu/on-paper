@@ -44,7 +44,7 @@ export const volumeOne: Essay[] = [
     status: 'live',
     accent: 'water',
     href: 'water/',
-    dek: 'On paper, a human right. In reality: a queue, a tanker, a boil-water notice.',
+    dek: 'The paper counts the tap. Nobody counts the water.',
   },
   {
     n: '02',

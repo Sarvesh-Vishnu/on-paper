@@ -38,11 +38,12 @@ const jsonLd = {
 const ruledLines = true;
 const showSignature = true;
 
-// The signature graphic: 100 drops. index 0 = clay ("within reach"),
-// indices 1–3 = fresh water, the rest faint paper-edge.
+// The signature graphic: 100 drops. index 0 = clay (liquid fresh water,
+// mostly underground), indices 1–2 = ice, the rest (97) salt. USGS shares:
+// 97.5 salt, 1.7 ice, 0.8 liquid fresh, rounded to whole drops.
 const drops = Array.from({ length: 100 }, (_, i) => ({
   i,
-  bg: i === 0 ? 'var(--clay)' : i < 4 ? 'var(--water)' : 'var(--paper-edge)',
+  bg: i === 0 ? 'var(--clay)' : i < 3 ? 'var(--water)' : 'var(--paper-edge)',
 }));
 
 // Shared grid layout for a Volume I row.
@@ -98,11 +99,11 @@ const pillProgress =
           <p style="animation:wopUp .9s cubic-bezier(.2,.6,.2,1) .16s both;max-width:56ch;font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--ink-soft);margin:0">
             Every essential thing is promised on paper — as a right, a law, a mission, a master plan. This is a series
             about the <em style="font-family:var(--serif);font-style:italic;font-size:1.1em;color:var(--ink)">distance</em> between
-            what the paper says and what actually reaches you. Each essay takes one resource — from the whole planet, to
-            India, to the screen you’re reading on.
+            what the paper says and what actually reaches you. Each essay takes one resource, reads what India has
+            promised about it, and measures what arrives.
           </p>
           <p style="animation:wopUp .9s cubic-bezier(.2,.6,.2,1) .24s both;align-self:flex-end;font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);line-height:1.7">
-            Volume I · in progress<br />essay one of six is live<br />↓ begin with water
+            Essay one is live<br />↓ begin with water
           </p>
         </div>
       </div>
@@ -128,12 +129,12 @@ const pillProgress =
               </h2>
             </a>
             <p style="font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4;color:var(--ink);margin:0 0 .9em;max-width:32ch">
-              On paper, water is a human right. In reality, where you’re born decides how much reaches you — and whether
-              it’s safe when it arrives.
+              The paper counts the tap. Nobody counts the water.
             </p>
             <p style="font-size:1rem;line-height:1.6;color:var(--ink-soft);margin:0 0 30px;max-width:52ch">
-              From the planet’s single reachable drop, to the 600&nbsp;million Indians under water stress, to the water
-              your own screen is quietly drinking. Eight chapters, one scroll.
+              India now reports a tap in more than four rural homes in five. This essay asks what comes out of them: it
+              reads the promise, the government’s own surveys and audits, a death toll in Indore that changed with each
+              count, and the studies that show which water policies worked. It ends with what you can check this week.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center">
               <a href={liveHref} class="btn-read">Read the essay →</a>
@@ -152,8 +153,9 @@ const pillProgress =
                 </div>
                 <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin:18px 0 0;max-width:34ch;line-height:1.6">
                   {/* numerals use the deep accents (handoff used --water/--clay) for AA contrast at .72rem */}
-                  The world’s water as 100 drops — <span style="color:var(--water-deep)">3</span> are fresh,{' '}
-                  <span style="color:var(--clay-deep)">1</span> is within reach. The essay begins here.
+                  The world’s water as 100 drops. About 97 are salt and{' '}
+                  <span style="color:var(--water-deep)">2</span> are ice. The{' '}
+                  <span style="color:var(--clay-deep)">last one</span>, mostly underground, is the water everyone drinks.
                 </p>
               </div>
             )
@@ -167,21 +169,20 @@ const pillProgress =
       <div style="max-width:var(--maxw);margin:0 auto">
         <div style="max-width:var(--col);margin-bottom:clamp(40px,6vh,72px)">
           <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"
-            ><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>Volume I · earth → body → mind</span
+            ><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>The essays</span
           >
           <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:16ch">
-            Six resources, one question each.
+            One resource at a time.
           </h2>
           <p style="font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.45;color:var(--ink)">
-            Every essay names a thing India has promised on paper, then measures the distance to what actually arrives —
-            with India as the centrepiece each time. Water is live today; the other five are being researched and
-            written in the open.
+            Every essay names a thing India has promised on paper, then measures the distance to what actually arrives.
+            Water is the first. The next essays will appear here when they are ready.
           </p>
         </div>
 
         <div style="border-top:1px solid var(--rule)">
           {
-            volumeOne.map((e) => {
+            volumeOne.filter((e) => e.status === 'live').map((e) => {
               const c = accentColors[e.accent];
               const Title = (
                 <div style="min-width:0">
@@ -215,10 +216,6 @@ const pillProgress =
             })
           }
         </div>
-
-        <p style="font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--ink-faint);margin:22px 0 0;max-width:64ch">
-          Reading order runs earth → body → mind. Water is live; Oil is in progress; the recommended next build is Air.
-        </p>
       </div>
     </section>
 
@@ -245,16 +242,8 @@ const pillProgress =
           <div>
             <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">The method</h3>
             <p style="color:oklch(0.85 0.02 240);font-size:.9rem;line-height:1.6;margin:0">
-              Every essay walks the same eight-chapter arc — scale, promise, the wrong side, India, the wound, a tool,
-              the reckoning, the levers. Every figure is triangulated across sources; every problem exits with something
-              a reader can do.
-            </p>
-          </div>
-          <div>
-            <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">What’s coming</h3>
-            <p style="color:oklch(0.85 0.02 240);font-size:.9rem;line-height:1.6;margin:0">
-              Volume I — Water · Air · Oil · Grain · Blood · Ink. One resource at a time, each a substance you could
-              spill on a page, each promised on paper and unevenly kept.
+              Each essay opens with one person, reads the promise on paper, measures what arrives, sorts the evidence by
+              how strong its design is, and ends with something a reader can do. Every figure links to its source.
             </p>
           </div>
         </div>

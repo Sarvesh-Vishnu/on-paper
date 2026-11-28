@@ -20,12 +20,26 @@ export type StressLevel = 0 | 1 | 2 | 3 | 4;
 
 /** STRESS — labels for stress levels 0–4. */
 export const stress: string[] = [
-  "Safe / surplus",
+  "Safe, under 40%",
+  "Safe, 40–70%",
   "Semi-critical",
   "Critical",
   "Over-exploited",
-  "Severe stress",
 ];
+
+/** Sources for the Neer state rows (Nov 2026 production pass). Stage of
+ *  extraction = annual groundwater extraction ÷ annual extractable resource,
+ *  state aggregates, CGWB 2025 Annexure-I; bands follow CGWB's unit bands
+ *  (≤70 safe, 70–90 semi-critical, 90–100 critical, >100 over-exploited), with
+ *  "safe" split at 40% for the colour scale. Contaminants = parameters above
+ *  BIS limits in CGWB's Annual Ground Water Quality Report 2024 (May 2023
+ *  samples; some iron/arsenic lists are 2019 data). Research trail:
+ *  research/water/neer_states.json. */
+export const neerSources = {
+  stage: "https://www.jalshakti-dowr.gov.in/static/uploads/2025/11/711d8d476bbf498cd90f8038e7371227.pdf",
+  quality: "https://cdnbbsr.s3waas.gov.in/s3a70dc40477bc2adceef4d2c90f47eb82/uploads/2024/12/202412311183956696.pdf",
+  labs: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2225391",
+};
 
 
 /* ---------------------------------------------------------------- states -- */
@@ -40,6 +54,8 @@ export interface StateRow {
   r: number;
   region: string;
   stress: StressLevel;
+  /** Stage of groundwater extraction, %, CGWB 2025 (state aggregate). */
+  stage: number;
   source: string;
   /** Contaminant chips; the cartogram tile shows min(4, cont.length) dots. */
   cont: string[];
@@ -48,31 +64,31 @@ export interface StateRow {
 
 /** STATES — the 25 Indian states/UTs on the cartogram (grid-positioned). */
 export const states: StateRow[] = [
-  { ab: "LA", name: "Ladakh", c: 5, r: 1, region: "Trans-Himalaya", stress: 1, source: "Glacial melt & springs", cont: ["Sediment", "Seasonal scarcity"], note: "Springsheds and glacier melt feed most villages — recharge is climate-fragile." },
-  { ab: "JK", name: "Jammu & Kashmir", c: 4, r: 1, region: "North", stress: 1, source: "Rivers & springs", cont: ["Turbidity", "Bacterial"], note: "Surface-water rich, but treatment gaps drive monsoon contamination spikes." },
-  { ab: "HP", name: "Himachal Pradesh", c: 4, r: 2, region: "Hills", stress: 0, source: "Himalayan rivers & springs", cont: ["Turbidity"], note: "Among India’s most water-secure states; gravity schemes serve hill hamlets." },
-  { ab: "PB", name: "Punjab", c: 3, r: 2, region: "North-west", stress: 4, source: "Groundwater (tubewells)", cont: ["Uranium", "Nitrate", "Pesticides"], note: "Paddy-wheat farming has crashed the water table; CGWB 2024 found ~62% of post-monsoon samples with dangerously high uranium — the worst in India — alongside nitrate." },
-  { ab: "UK", name: "Uttarakhand", c: 5, r: 2, region: "Hills", stress: 1, source: "Himalayan rivers & springs", cont: ["Turbidity", "Drying springs"], note: "Thousands of springs are drying — the source for most mountain villages." },
-  { ab: "HR", name: "Haryana", c: 3, r: 3, region: "North-west", stress: 4, source: "Groundwater & canals", cont: ["Uranium", "Nitrate", "Fluoride", "Salinity"], note: "Severely over-exploited blocks ring Delhi; CGWB 2024 flags 40–50% of samples with high uranium. Rainwater harvesting is mandated on paper, not enforced." },
-  { ab: "DL", name: "Delhi", c: 4, r: 3, region: "Capital", stress: 4, source: "Yamuna, Ganga canal, groundwater", cont: ["Ammonia", "Sewage", "Uranium", "Lead"], note: "Demand far outruns the Yamuna’s safe yield; ammonia spikes shut treatment plants, and CGWB 2024 records Delhi’s highest lead levels and rising uranium." },
-  { ab: "RJ", name: "Rajasthan", c: 3, r: 4, region: "West (arid)", stress: 4, source: "Groundwater & tankers", cont: ["Fluoride", "Uranium", "Salinity", "Nitrate"], note: "India’s driest large state; high fluoride causes skeletal fluorosis and CGWB 2024 ranks it India’s top uranium hotspot — test before drinking any new borewell." },
-  { ab: "UP", name: "Uttar Pradesh", c: 5, r: 3, region: "Gangetic plain", stress: 3, source: "Ganga basin & groundwater", cont: ["Arsenic", "Fluoride", "Nitrate"], note: "Arsenic belts along the Ganga affect millions; demand piped surface water in mapped blocks." },
-  { ab: "BR", name: "Bihar", c: 6, r: 3, region: "Gangetic plain", stress: 3, source: "Groundwater & rivers", cont: ["Arsenic", "Iron", "Fluoride"], note: "Among the worst arsenic exposure in India; shallow hand-pumps are the risk." },
-  { ab: "AR", name: "Arunachal", c: 9, r: 2, region: "North-east", stress: 0, source: "Rain-fed rivers & springs", cont: ["Turbidity"], note: "Abundant rainfall; the challenge is reaching remote hamlets, not supply." },
-  { ab: "GJ", name: "Gujarat", c: 2, r: 5, region: "West", stress: 3, source: "Narmada canal & groundwater", cont: ["Salinity", "Fluoride", "Nitrate"], note: "Coastal aquifers are turning saline as the sea intrudes over-pumped wells." },
-  { ab: "MP", name: "Madhya Pradesh", c: 4, r: 4, region: "Central", stress: 2, source: "Rivers, reservoirs & groundwater", cont: ["Fluoride", "Nitrate", "Sewage (urban)"], note: "In Indore, named India’s cleanest city eight years running, sewage seeped into a drinking line in December 2025. How many died depends on who counted: see chapter 04." },
-  { ab: "JH", name: "Jharkhand", c: 6, r: 4, region: "East", stress: 1, source: "Rivers & groundwater", cont: ["Iron", "Fluoride"], note: "Water is available but iron and fluoride are common; source treatment is patchy." },
-  { ab: "WB", name: "West Bengal", c: 7, r: 4, region: "East", stress: 3, source: "Groundwater & rivers", cont: ["Arsenic", "Iron", "Salinity"], note: "The world’s most-studied arsenic crisis sits here — mapped for decades, safe piped water still lags." },
-  { ab: "AS", name: "Assam", c: 8, r: 3, region: "North-east", stress: 1, source: "Brahmaputra basin & groundwater", cont: ["Arsenic", "Iron", "Fluoride"], note: "Water-abundant yet chemically contaminated — arsenic and iron in shallow tubewells." },
-  { ab: "MH", name: "Maharashtra", c: 3, r: 5, region: "West", stress: 3, source: "Dams & reservoirs", cont: ["Nitrate", "Fluoride", "Turbidity"], note: "Marathwada’s recurring drought drives tanker dependence while cane farming drinks the dams." },
-  { ab: "CG", name: "Chhattisgarh", c: 5, r: 4, region: "Central", stress: 1, source: "Rivers & groundwater", cont: ["Iron", "Fluoride"], note: "Relatively water-secure; fluoride pockets need point-of-use removal." },
-  { ab: "OD", name: "Odisha", c: 5, r: 5, region: "East coast", stress: 1, source: "Rivers & groundwater", cont: ["Iron", "Salinity (coastal)", "Fluoride"], note: "Cyclone surge salts coastal wells; iron is the everyday issue." },
-  { ab: "TG", name: "Telangana", c: 4, r: 5, region: "South (Deccan)", stress: 3, source: "Reservoirs & groundwater", cont: ["Fluoride", "Nitrate"], note: "Hard Deccan rock means deep, fast-falling borewells and high fluoride." },
-  { ab: "GA", name: "Goa", c: 3, r: 6, region: "West coast", stress: 1, source: "Rivers & reservoirs", cont: ["Salinity (coastal)", "Bacterial"], note: "Surface-water rich; tourism load and saline intrusion stress coastal supply in summer." },
-  { ab: "KA", name: "Karnataka", c: 4, r: 6, region: "South", stress: 3, source: "Reservoirs & groundwater", cont: ["Nitrate", "Fluoride", "Hardness"], note: "Bengaluru’s borewells run deep and dry while it pumps Cauvery water uphill." },
-  { ab: "AP", name: "Andhra Pradesh", c: 5, r: 6, region: "South-east coast", stress: 2, source: "Rivers & groundwater", cont: ["Fluoride", "Salinity", "Nitrate"], note: "Fluoride belts (the Nalgonda legacy) and coastal salinity; defluoridation at source is the promise." },
-  { ab: "KL", name: "Kerala", c: 3, r: 7, region: "South-west coast", stress: 1, source: "Rivers & high rainfall", cont: ["Bacterial", "Iron", "Salinity (coastal)"], note: "India’s wettest state still faces summer scarcity and bacterial contamination — storage and treatment, not rainfall, are the gap." },
-  { ab: "TN", name: "Tamil Nadu", c: 4, r: 7, region: "South", stress: 3, source: "Reservoirs & groundwater", cont: ["Salinity", "Fluoride", "Nitrate"], note: "Chennai’s reservoirs ran dry in 2019; rainwater harvesting has been law here since 2003." },
+  { ab: "LA", name: "Ladakh", c: 5, r: 1, region: "Trans-Himalaya", stress: 0, stage: 30.93, source: "Glacial melt & springs", cont: [], note: "CGWB’s 2024 quality report gives no separate figures for Ladakh, so a local test is the only guide." },
+  { ab: "JK", name: "Jammu & Kashmir", c: 4, r: 1, region: "North", stress: 0, stage: 24.73, source: "Rivers & springs", cont: ["Nitrate", "Arsenic", "Iron"], note: "9.2% of CGWB’s 2024 samples were over the nitrate limit; arsenic and iron were over it in some districts." },
+  { ab: "HP", name: "Himachal Pradesh", c: 4, r: 2, region: "Hills", stress: 0, stage: 38.5, source: "Himalayan rivers & springs", cont: ["Fluoride", "Nitrate", "Iron"], note: "9.4% of CGWB’s 2024 samples were over the nitrate limit." },
+  { ab: "PB", name: "Punjab", c: 3, r: 2, region: "North-west", stress: 4, stage: 156.36, source: "Groundwater (tubewells)", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "Pumps 156% of the groundwater it can sustainably extract, the most of any state. 13.8% of CGWB’s 2024 samples were over the fluoride limit, and uranium was over it in 20 districts." },
+  { ab: "UK", name: "Uttarakhand", c: 5, r: 2, region: "Hills", stress: 1, stage: 53.92, source: "Himalayan rivers & springs", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron"], note: "17.4% of CGWB’s 2024 samples were over the nitrate limit." },
+  { ab: "HR", name: "Haryana", c: 3, r: 3, region: "North-west", stress: 4, stage: 136.75, source: "Groundwater & canals", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "Pumps 137% of its sustainable groundwater. 23.7% of CGWB’s 2024 samples were over the fluoride limit and 21.1% were too saline." },
+  { ab: "DL", name: "Delhi", c: 4, r: 3, region: "Capital", stress: 3, stage: 92.1, source: "Yamuna, Ganga canal, groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "The only critical state or UT: it pumps 92% of its sustainable groundwater. 23.3% of CGWB’s 2024 samples were too saline and 20.4% were over the nitrate limit." },
+  { ab: "RJ", name: "Rajasthan", c: 3, r: 4, region: "West (arid)", stress: 4, stage: 147.11, source: "Groundwater & tankers", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "Pumps 147% of its sustainable groundwater, and has India’s highest shares on all three state-level tests in CGWB’s 2024 samples: 49.5% over the nitrate limit, 48.6% too saline, 43.2% over the fluoride limit." },
+  { ab: "UP", name: "Uttar Pradesh", c: 5, r: 3, region: "Gangetic plain", stress: 1, stage: 70.0, source: "Ganga basin & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "Pumps exactly 70% of its sustainable groundwater, the edge of “safe”. Uranium was over the limit in 43 districts, more than in any other state, and arsenic in 29." },
+  { ab: "BR", name: "Bihar", c: 6, r: 3, region: "Gangetic plain", stress: 1, stage: 46.2, source: "Groundwater & rivers", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "Arsenic was over the limit in 20 districts and iron in 33, in CGWB’s 2019 samples." },
+  { ab: "AR", name: "Arunachal", c: 9, r: 2, region: "North-east", stress: 0, stage: 0.41, source: "Rain-fed rivers & springs", cont: ["Iron"], note: "CGWB tested only 12 samples here in 2024; iron was over the limit in two districts." },
+  { ab: "GJ", name: "Gujarat", c: 2, r: 5, region: "West", stress: 1, stage: 55.95, source: "Narmada canal & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron", "Salinity"], note: "19.6% of CGWB’s 2024 samples were too saline and 18.0% were over the nitrate limit." },
+  { ab: "MP", name: "Madhya Pradesh", c: 4, r: 4, region: "Central", stress: 1, stage: 59.32, source: "Rivers, reservoirs & groundwater", cont: ["Fluoride", "Nitrate", "Uranium", "Iron", "Salinity"], note: "In Indore, named India’s cleanest city eight years running, sewage seeped into a drinking line in December 2025; how many died depends on who counted (chapter 04). Statewide, 22.6% of CGWB’s 2024 groundwater samples were over the nitrate limit." },
+  { ab: "JH", name: "Jharkhand", c: 6, r: 4, region: "East", stress: 0, stage: 32.89, source: "Rivers & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron"], note: "Iron was over the limit in 22 districts (2019 samples), and 5.8% of CGWB’s 2024 samples were over the nitrate limit." },
+  { ab: "WB", name: "West Bengal", c: 7, r: 4, region: "East", stress: 1, stage: 45.19, source: "Groundwater & rivers", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron", "Salinity"], note: "Arsenic was over the limit in six districts, including Malda, Murshidabad and Nadia; 8.7% of CGWB’s 2024 samples were over the nitrate limit." },
+  { ab: "AS", name: "Assam", c: 8, r: 3, region: "North-east", stress: 0, stage: 14.45, source: "Brahmaputra basin & groundwater", cont: ["Arsenic", "Iron", "Salinity"], note: "Iron was over the limit in 17 districts; none of the 155 samples CGWB tested in 2024 was over the fluoride or nitrate limit." },
+  { ab: "MH", name: "Maharashtra", c: 3, r: 5, region: "West", stress: 1, stage: 51.79, source: "Dams & reservoirs", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "35.7% of CGWB’s 2024 samples were over the nitrate limit." },
+  { ab: "CG", name: "Chhattisgarh", c: 5, r: 4, region: "Central", stress: 1, stage: 48.18, source: "Rivers & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "11.5% of CGWB’s 2024 samples were over the nitrate limit, and iron was over it in 18 districts." },
+  { ab: "OD", name: "Odisha", c: 5, r: 5, region: "East coast", stress: 1, stage: 48.75, source: "Rivers & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "14.4% of CGWB’s 2024 samples were over the nitrate limit, and iron was over it in 20 districts." },
+  { ab: "TG", name: "Telangana", c: 4, r: 5, region: "South (Deccan)", stress: 1, stage: 46.69, source: "Reservoirs & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron", "Salinity"], note: "27.5% of CGWB’s 2024 samples were over the nitrate limit and 14.9% over the fluoride limit, in 28 districts including Nalgonda." },
+  { ab: "GA", name: "Goa", c: 3, r: 6, region: "West coast", stress: 0, stage: 23.3, source: "Rivers & reservoirs", cont: [], note: "None of the 10 samples CGWB tested in 2024 was over a limit, though ten samples cannot speak for a state." },
+  { ab: "KA", name: "Karnataka", c: 4, r: 6, region: "South", stress: 1, stage: 66.49, source: "Reservoirs & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "49.0% of CGWB’s 2024 samples were over the nitrate limit, second only to Rajasthan." },
+  { ab: "AP", name: "Andhra Pradesh", c: 5, r: 6, region: "South-east coast", stress: 0, stage: 31.51, source: "Rivers & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron", "Salinity"], note: "23.5% of CGWB’s 2024 samples were over the nitrate limit and 11.3% over the fluoride limit." },
+  { ab: "KL", name: "Kerala", c: 3, r: 7, region: "South-west coast", stress: 1, stage: 49.95, source: "Rivers & high rainfall", cont: ["Fluoride", "Nitrate", "Arsenic", "Iron"], note: "6.7% of CGWB’s 2024 samples were over the nitrate limit; iron was over it in 10 districts (2019 samples)." },
+  { ab: "TN", name: "Tamil Nadu", c: 4, r: 7, region: "South", stress: 2, stage: 73.5, source: "Reservoirs & groundwater", cont: ["Fluoride", "Nitrate", "Arsenic", "Uranium", "Iron", "Salinity"], note: "With Puducherry, one of only two semi-critical states and UTs: it pumps 73.5% of its sustainable groundwater. 37.8% of CGWB’s 2024 samples were over the nitrate limit." },
 ];
 
 
@@ -107,6 +123,12 @@ export const stateOptions: { ab: string; name: string }[] = states
 /** Neer region line: `region + " · " + stressLabel(stress)`. */
 export function regionStressLine(row: { region: string; stress: number }): string {
   return `${row.region} · ${stressLabel(row.stress)}`;
+}
+
+/** Neer pill text: stage of extraction with its CGWB band. */
+export function stageLine(row: { stage: number; stress: number }): string {
+  const pct = row.stage.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+  return `${pct}% · ${stressLabel(row.stress)}`;
 }
 
 /* ------------------------------------------------------------ earth grid -- */
@@ -193,7 +215,7 @@ export const functionalityByState: FunctionalityRow[] = [
   { s: "Lakshadweep", f: 41.4 },
   { s: "Tripura", f: 31.1 },
   { s: "Sikkim", f: 24.5 },
-  { s: "DNH and Daman and Diu", f: 13.6 },
+  { s: "Dadra & Nagar Haveli and Daman & Diu", f: 13.6 },
 ];
 
 /** Neer tile abbreviation → the state's name in `functionalityByState`. Delhi is urban: not surveyed. */

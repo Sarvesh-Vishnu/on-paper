@@ -33,7 +33,7 @@ function dropGrid(x, y, cell, gap) {
   for (let i = 0; i < 100; i++) {
     const col = i % 10;
     const row = Math.floor(i / 10);
-    const fill = i === 0 ? C.clay : i < 4 ? C.water : C.paperEdge;
+    const fill = i === 0 ? C.clay : i < 3 ? C.water : C.paperEdge;
     const cx = x + col * (cell + gap) + cell / 2;
     const cy = y + row * (cell + gap) + cell / 2;
     dots.push(`<circle cx="${cx}" cy="${cy}" r="${cell / 2}" fill="${fill}"/>`);

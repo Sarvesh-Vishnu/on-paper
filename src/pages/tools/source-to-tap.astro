@@ -125,7 +125,7 @@ const jsonLd = {
         <div class="stap-pick-grid" style="gap:clamp(28px,4vw,56px);align-items:start">
           <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)">
             <div style="min-height:300px">
-              <div id="stap_carto" role="group" aria-label="Pick your state — a tile cartogram of India, coloured by water-security stress" style="display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:clamp(5px,0.7vw,9px);max-width:520px;margin:0 auto">
+              <div id="stap_carto" role="group" aria-label="Pick your state — a tile cartogram of India, coloured by stage of groundwater extraction" style="display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:clamp(5px,0.7vw,9px);max-width:520px;margin:0 auto">
                 {states.map((s) => {
                   const isFeat = hasRoute(s.ab);
                   const isSel = s.ab === defaultState;
@@ -153,8 +153,8 @@ const jsonLd = {
             <div aria-hidden="true" style="display:flex;gap:0;margin:26px 0 6px;border-radius:2px;overflow:hidden;height:12px;max-width:520px">
               <i style="flex:1;background:var(--s0)"></i><i style="flex:1;background:var(--s1)"></i><i style="flex:1;background:var(--s2)"></i><i style="flex:1;background:var(--s3)"></i><i style="flex:1;background:var(--s4)"></i>
             </div>
-            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);max-width:520px"><span>safe</span><span>severe stress</span></div>
-            <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin-top:16px;max-width:44ch">Colour = water-security stress. Fully-lit tiles have a full source-to-tap route; dimmed tiles show a snapshot.</p>
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);max-width:520px"><span>safe</span><span>over-exploited</span></div>
+            <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin-top:16px;max-width:44ch">Colour = groundwater pumped as a share of what can be extracted sustainably (CGWB 2025). Fully-lit tiles have a full source-to-tap route; dimmed tiles show a snapshot.</p>
           </div>
           <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .08s,transform .9s cubic-bezier(.2,.6,.2,1) .08s;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:clamp(24px,2.6vw,34px);box-shadow:0 30px 80px oklch(0.2 0.02 250 /0.08)">
             <h3 id="stap_sel_name" style="font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1;margin:0 0 4px">{dst.name}</h3>

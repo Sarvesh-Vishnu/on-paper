@@ -16,6 +16,8 @@ import {
   stressLabel,
   stressColor,
   regionStressLine,
+  stageLine,
+  neerSources,
   functionalityLine,
   reportUrls,
 } from '../../data/water';
@@ -28,7 +30,7 @@ const sel = stateByAb(defaultNeer);
     <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(36px,5vh,60px)">
       <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>07 — From reading to knowing</span>
       <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em">Neer — know your water.</h2>
-      <p style="font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45;color:var(--ink)">Awareness has to land somewhere local. <em style="font-family:var(--serif);font-style:italic;color:var(--water-deep)">Neer</em> — नीर, the word for water that carries across the languages where it’s scarcest — lets you pick a state and see what’s actually in the water, how stressed the source is, and what to do about it. <strong>That’s the point:</strong> it turns a national statistic into your street.</p>
+      <p style="font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45;color:var(--ink)">A national figure says little about your own tap. <em style="font-family:var(--serif);font-style:italic;color:var(--water-deep)">Neer</em> (नीर, water in Sanskrit and Hindi, and நீர் in Tamil) shows, for each state, how much of its groundwater it pumps, which contaminants the Central Ground Water Board found above the safe limit, and how many taps worked in the 2024 survey. It is a state summary, not a test of your water.</p>
     </div>
 
     <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);border:1px solid var(--rule);border-radius:12px;background:var(--paper);overflow:hidden;box-shadow:0 40px 90px oklch(0.2 0.02 250 /0.10)">
@@ -47,7 +49,7 @@ const sel = stateByAb(defaultNeer);
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px);padding:clamp(22px,3vw,40px)">
         <div>
           <div style="min-height:300px">
-            <div id="wop_neer_map" role="group" aria-label="Indian states by water-security stress" style="display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:clamp(4px,0.6vw,7px);max-width:440px">
+            <div id="wop_neer_map" role="group" aria-label="Indian states by stage of groundwater extraction" style="display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:clamp(4px,0.6vw,7px);max-width:440px">
               {states.map((s) => (
                 <button
                   type="button"
@@ -61,18 +63,18 @@ const sel = stateByAb(defaultNeer);
               ))}
             </div>
           </div>
-          <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin:16px 0 0">Tap a state on the map or use the dropdown. Colour = water-security stress.</p>
+          <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin:16px 0 0">Tap a state on the map or use the dropdown. Colour = groundwater pumped as a share of what can be extracted sustainably each year (CGWB 2025).</p>
         </div>
         <div aria-live="polite">
           <h3 id="wop_neer_name" style="font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1;margin:0 0 3px">{sel.name}</h3>
           <p id="wop_neer_region" style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin:0 0 18px">{regionStressLine(sel)}</p>
           <div style="padding:13px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px">Main water source</div><div id="wop_neer_source" style="font-size:1.02rem">{sel.source}</div></div>
-          <div style="padding:13px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px">Known contaminants</div><div id="wop_neer_chips" style="display:flex;flex-wrap:wrap;gap:7px">
-            {sel.cont.map((c) => (
+          <div style="padding:13px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px">Above the safe limit in groundwater samples</div><div id="wop_neer_chips" style="display:flex;flex-wrap:wrap;gap:7px">
+            {(sel.cont.length ? sel.cont : [sel.ab === 'LA' ? 'No separate data for Ladakh' : 'None found in CGWB’s 2024 samples']).map((c) => (
               <span style="font-family:var(--mono);font-size:.74rem;background:var(--paper-2);border:1px solid var(--paper-edge);color:var(--ink-soft);padding:4px 10px;border-radius:20px">{c}</span>
             ))}
           </div></div>
-          <div style="padding:13px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:12px"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Stress</div><span id="wop_neer_pill" style={`display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;padding:5px 12px;border-radius:30px;color:var(--paper);background:${stressColor(sel.stress)}`}><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--paper);opacity:.85"></span><span id="wop_neer_lbl">{stressLabel(sel.stress)}</span></span></div>
+          <div style="padding:13px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:12px"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Groundwater pumped, 2025</div><span id="wop_neer_pill" style={`display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;padding:5px 12px;border-radius:30px;color:oklch(0.20 0.03 255);background:${stressColor(sel.stress)}`}><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:oklch(0.20 0.03 255);opacity:.7"></span><span id="wop_neer_lbl">{stageLine(sel)}</span></span></div>
           <div style="padding:13px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px">Taps that work, 2024</div><div id="wop_neer_func" style="font-size:1.02rem;font-variant-numeric:tabular-nums">{functionalityLine(sel.ab)}</div><div style="font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--ink-faint);margin-top:4px">Lowest of the regularity, quantity and quality scores, in villages reported fully tapped (<a href={reportUrls.fa2024} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">FA 2024, Table 6</a>)</div></div>
           <div style="padding:13px 0;border-top:1px solid var(--rule)"><a href={reportUrls.citizenCorner} target="_blank" rel="noopener" style="font-family:var(--sans);font-weight:600;font-size:.98rem;border-bottom:1px solid var(--rule)">Read your village’s last test on JJM Citizen Corner ↗</a></div>
           <div style="margin-top:16px;background:var(--paper-2);border-radius:8px;padding:16px 18px"><span style="font-family:var(--sans);font-weight:600;color:var(--water-deep)">On the ground → </span><span id="wop_neer_note" style="font-size:.96rem;line-height:1.5;color:var(--ink-soft)">{sel.note}</span></div>
@@ -80,12 +82,12 @@ const sel = stateByAb(defaultNeer);
       </div>
     </div>
     <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);margin-top:clamp(28px,4vh,44px)">
-      <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-deep);margin-bottom:14px">You now know what’s likely in your water. Here’s how to act on it — in about 15 minutes.</div>
+      <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-deep);margin-bottom:14px">Three things to do with what you have found.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden">
         <div style="background:var(--paper);padding:22px 22px;display:flex;flex-direction:column;gap:9px">
           <span style="font-family:var(--serif);font-size:1.9rem;color:var(--water-deep);line-height:1">1</span>
           <div style="font-family:var(--sans);font-weight:600;font-size:1rem;color:var(--ink)">Test your water</div>
-          <p style="margin:0;font-size:.94rem;line-height:1.5;color:var(--ink-soft)">Government labs test drinking-water samples for a nominal fee — a network of ~2,000 across India. Start at the Jal Jeevan Mission <a href="https://ejalshakti.gov.in/jjm/citizen_corner/villageinformation.aspx" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Citizen Corner</a>, or ask your Gram Panchayat for a free field-test kit.</p>
+          <p style="margin:0;font-size:.94rem;line-height:1.5;color:var(--ink-soft)">India had 2,870 government drinking-water labs in February 2026, 1,707 of them accredited or recognised, and states are advised to test for a nominal fee (<a href={neerSources.labs} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Rajya Sabha reply</a>). Start at the Jal Jeevan Mission <a href="https://ejalshakti.gov.in/jjm/citizen_corner/villageinformation.aspx" target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Citizen Corner</a>, or ask your Gram Panchayat for a free field-test kit.</p>
         </div>
         <div style="background:var(--paper);padding:22px 22px;display:flex;flex-direction:column;gap:9px">
           <span style="font-family:var(--serif);font-size:1.9rem;color:var(--water-deep);line-height:1">2</span>
@@ -99,7 +101,7 @@ const sel = stateByAb(defaultNeer);
         </div>
       </div>
     </div>
-    <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:18px;max-width:80ch">An indicative public-data summary for orientation — not a substitute for a local NABL-accredited water test.</p>
+    <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:18px;max-width:80ch">A state summary from public data: groundwater use from CGWB’s 2025 assessment (<a href={neerSources.stage} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">Annexure-I</a>), contaminants from its 2024 quality report (<a href={neerSources.quality} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">CGWB 2024</a>), taps from the 2024 Functionality Assessment. The main-source line is a description, not a measurement. None of it replaces a test of your own water at an accredited lab.</p>
   </div>
 </section>
 
@@ -131,6 +133,7 @@ const sel = stateByAb(defaultNeer);
     stressLabel,
     stressColor,
     regionStressLine,
+    stageLine,
     functionalityLine,
   } from '../../data/water';
 
@@ -160,7 +163,7 @@ const sel = stateByAb(defaultNeer);
       if (source) source.textContent = n.source;
       if (chips) {
         chips.textContent = '';
-        n.cont.forEach((c) => {
+        (n.cont.length ? n.cont : [n.ab === 'LA' ? 'No separate data for Ladakh' : 'None found in CGWB’s 2024 samples']).forEach((c) => {
           const chip = document.createElement('span');
           chip.style.cssText =
             'font-family:var(--mono);font-size:.74rem;background:var(--paper-2);border:1px solid var(--paper-edge);color:var(--ink-soft);padding:4px 10px;border-radius:20px';
@@ -169,7 +172,7 @@ const sel = stateByAb(defaultNeer);
         });
       }
       if (pill) pill.style.background = stressColor(n.stress);
-      if (lbl) lbl.textContent = stressLabel(n.stress);
+      if (lbl) lbl.textContent = stageLine(n);
       if (note) note.textContent = n.note;
       if (func) func.textContent = functionalityLine(n.ab);
     };

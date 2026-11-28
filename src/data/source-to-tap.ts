@@ -1,4 +1,5 @@
-// Source to Tap — every data table from the prototype's logic class, verbatim.
+// Source to Tap data. Originally extracted from the prototype's logic class;
+// route text rewritten from sourced fact-checks in Nov 2026 (see `km` below).
 //
 // Extracted from `Source to Tap.dc.html` (class Component extends DCLogic,
 // lines 256–623). Table names mirror the prototype's, lowercased:
@@ -35,18 +36,12 @@ export const stations: Station[] = [
   { k: 'tap', label: 'Your tap' },
 ];
 
-/** Index into `stress` — also the design-token suffix: stress 3 → var(--s3). */
-export type StressIndex = 0 | 1 | 2 | 3 | 4;
-
-/** Water-security stress labels, indexed by `StateRow.stress`
- *  (prototype STRESS, line 265; prototype `stressLabel(k)` = `stress[k]`). */
-export const stress = [
-  'Safe / surplus',
-  'Semi-critical',
-  'Critical',
-  'Over-exploited',
-  'Severe stress',
-] as const;
+/** Stress scale and state rows are shared with the essay's Neer map, so the
+ *  tool and the essay show the same sourced data: stage of groundwater
+ *  extraction (CGWB 2025) and contaminants above BIS limits (CGWB quality
+ *  report 2024). See src/data/water.ts and research/water/neer_states.json. */
+export { stress, states, neerSources } from './water';
+export type { StateRow, StressLevel as StressIndex } from './water';
 
 /** The 8 states with a full charted route (prototype FEATURED, line 266). */
 export type FeaturedAb = 'TN' | 'RJ' | 'DL' | 'KL' | 'MH' | 'PB' | 'GJ' | 'WB';
@@ -58,54 +53,6 @@ export const featured: FeaturedAb[] = ['TN', 'RJ', 'DL', 'KL', 'MH', 'PB', 'GJ',
 /** Default selection (prototype data-props `defaultState` default, line 255;
  *  the state initialiser also falls back to 'TN' on any invalid prop). */
 export const defaultState: FeaturedAb = 'TN';
-
-/** One cartogram tile / snapshot panel (prototype STATES rows). */
-export interface StateRow {
-  /** Two-letter tile symbol; key into `journeys` for the 8 featured states. */
-  ab: string;
-  name: string;
-  /** Cartogram grid column, 1-based on a 9-column grid. */
-  c: number;
-  /** Cartogram grid row, 1-based. */
-  r: number;
-  region: string;
-  /** Water-security stress: index into `stress`, colour token var(--s{n}). */
-  stress: StressIndex;
-  /** "Main source" line of the snapshot panel. */
-  source: string;
-  /** "Known contaminants" — joined with ', ' in the panel; the tile renders
-   *  min(4, cont.length) dots. */
-  cont: string[];
-}
-
-/** All 25 charted states/UTs (prototype STATES, lines 268–294). */
-export const states: StateRow[] = [
-  { ab: 'LA', name: 'Ladakh',           c: 5, r: 1, region: 'Trans-Himalaya',       stress: 1, source: 'Glacial melt & springs',            cont: ['Sediment', 'Seasonal scarcity'] },
-  { ab: 'JK', name: 'Jammu & Kashmir',  c: 4, r: 1, region: 'North',                stress: 1, source: 'Rivers & springs',                  cont: ['Turbidity', 'Bacterial'] },
-  { ab: 'HP', name: 'Himachal Pradesh', c: 4, r: 2, region: 'Hills',                stress: 0, source: 'Himalayan rivers & springs',        cont: ['Turbidity'] },
-  { ab: 'PB', name: 'Punjab',           c: 3, r: 2, region: 'North-west',           stress: 4, source: 'Groundwater (tubewells)',           cont: ['Uranium', 'Nitrate', 'Pesticides'] },
-  { ab: 'UK', name: 'Uttarakhand',      c: 5, r: 2, region: 'Hills',                stress: 1, source: 'Himalayan rivers & springs',        cont: ['Turbidity', 'Drying springs'] },
-  { ab: 'HR', name: 'Haryana',          c: 3, r: 3, region: 'North-west',           stress: 4, source: 'Groundwater & canals',             cont: ['Nitrate', 'Salinity', 'Fluoride'] },
-  { ab: 'DL', name: 'Delhi',            c: 4, r: 3, region: 'Capital',              stress: 4, source: 'Yamuna, Ganga canal, groundwater',  cont: ['Ammonia', 'Sewage', 'Nitrate'] },
-  { ab: 'RJ', name: 'Rajasthan',        c: 3, r: 4, region: 'West (arid)',          stress: 4, source: 'Groundwater & tankers',            cont: ['Fluoride', 'Salinity', 'Nitrate'] },
-  { ab: 'UP', name: 'Uttar Pradesh',    c: 5, r: 3, region: 'Gangetic plain',       stress: 3, source: 'Ganga basin & groundwater',        cont: ['Arsenic', 'Fluoride', 'Nitrate'] },
-  { ab: 'BR', name: 'Bihar',            c: 6, r: 3, region: 'Gangetic plain',       stress: 3, source: 'Groundwater & rivers',             cont: ['Arsenic', 'Iron', 'Fluoride'] },
-  { ab: 'AR', name: 'Arunachal',        c: 9, r: 2, region: 'North-east',           stress: 0, source: 'Rain-fed rivers & springs',        cont: ['Turbidity'] },
-  { ab: 'GJ', name: 'Gujarat',          c: 2, r: 5, region: 'West',                 stress: 3, source: 'Narmada canal & groundwater',      cont: ['Salinity', 'Fluoride', 'Nitrate'] },
-  { ab: 'MP', name: 'Madhya Pradesh',   c: 4, r: 4, region: 'Central',              stress: 2, source: 'Rivers, reservoirs & groundwater', cont: ['Fluoride', 'Nitrate', 'Sewage (urban)'] },
-  { ab: 'JH', name: 'Jharkhand',        c: 6, r: 4, region: 'East',                 stress: 1, source: 'Rivers & groundwater',             cont: ['Iron', 'Fluoride'] },
-  { ab: 'WB', name: 'West Bengal',      c: 7, r: 4, region: 'East',                 stress: 3, source: 'Groundwater & rivers',             cont: ['Arsenic', 'Iron', 'Salinity'] },
-  { ab: 'AS', name: 'Assam',            c: 8, r: 3, region: 'North-east',           stress: 1, source: 'Brahmaputra basin & groundwater',  cont: ['Arsenic', 'Iron', 'Fluoride'] },
-  { ab: 'MH', name: 'Maharashtra',      c: 3, r: 5, region: 'West',                 stress: 3, source: 'Dams & reservoirs',                cont: ['Nitrate', 'Fluoride', 'Turbidity'] },
-  { ab: 'CG', name: 'Chhattisgarh',     c: 5, r: 4, region: 'Central',              stress: 1, source: 'Rivers & groundwater',             cont: ['Iron', 'Fluoride'] },
-  { ab: 'OD', name: 'Odisha',           c: 5, r: 5, region: 'East coast',           stress: 1, source: 'Rivers & groundwater',             cont: ['Iron', 'Salinity', 'Fluoride'] },
-  { ab: 'TG', name: 'Telangana',        c: 4, r: 5, region: 'South (Deccan)',       stress: 3, source: 'Reservoirs & groundwater',         cont: ['Fluoride', 'Nitrate'] },
-  { ab: 'GA', name: 'Goa',              c: 3, r: 6, region: 'West coast',           stress: 1, source: 'Rivers & reservoirs',              cont: ['Salinity', 'Bacterial'] },
-  { ab: 'KA', name: 'Karnataka',        c: 4, r: 6, region: 'South',                stress: 3, source: 'Reservoirs & groundwater',         cont: ['Nitrate', 'Fluoride', 'Hardness'] },
-  { ab: 'AP', name: 'Andhra Pradesh',   c: 5, r: 6, region: 'South-east coast',     stress: 2, source: 'Rivers & groundwater',             cont: ['Fluoride', 'Salinity', 'Nitrate'] },
-  { ab: 'KL', name: 'Kerala',           c: 3, r: 7, region: 'South-west coast',     stress: 1, source: 'Rivers & high rainfall',          cont: ['Bacterial', 'Iron', 'Salinity'] },
-  { ab: 'TN', name: 'Tamil Nadu',       c: 4, r: 7, region: 'South',                stress: 3, source: 'Reservoirs & groundwater',         cont: ['Salinity', 'Fluoride', 'Nitrate'] },
-];
 
 /** One of the six route stages; `stages[i]` pairs with `stations[i]`. */
 export interface JourneyStage {
@@ -126,16 +73,14 @@ export interface Journey {
   context: string;
   /** Italic serif dek under "How the water reaches you in {state}." */
   tagline: string;
-  /** "The farthest a drop travels" for this route, in km — an APPROXIMATE
-   *  longest-leg distance, deliberately NOT a uniform metric. The footer
-   *  disclosure states it plainly: distances "mix bulk-transfer, canal and
-   *  network lengths". Per each `kmNote`: RJ 640 = Indira Gandhi Canal from
-   *  Harike; GJ 458 = Narmada Main Canal; TN 250 = Krishna water down the
-   *  Telugu Ganga canal; DL 200 = Upper Ganga Canal from Haridwar; PB 200 =
-   *  ~150–250 km from the Bhakra dams; MH 100 = seven Western Ghats lakes to
-   *  Mumbai; KL 45 and WB 40 = short river-to-intake hops where distance is
-   *  explicitly NOT the story (hence their * in the compare chart). */
-  km: number;
+  /** The route's longest sourced leg, in km, or null when no single leg could
+   *  be sourced (DL, KL, PB). It measures different things per state, and
+   *  `kmNote` says which: RJ 649 = Indira Gandhi feeder + main canal from
+   *  Harike; GJ 458 = Narmada Main Canal; TN 177 = Krishna canal, Kandaleru to
+   *  Poondi; MH 110 = Tansa lake to the city; WB 40 = treated-water main from
+   *  Palta. Nov 2026 production pass: every route was fact-checked; the
+   *  research trail is research/water/routes_a.json and routes_b.json. */
+  km: number | null;
   /** Mono caption under the big km figure — the per-state disclosure of what
    *  `km` actually measures. */
   kmNote: string;
@@ -144,193 +89,242 @@ export interface Journey {
   /** Exactly 6, in `stations` order. */
   stages: JourneyStage[];
   loss: JourneyLoss;
+  /** 2–4 sources for the route's claims, shown under the route. */
+  sources: { title: string; url: string }[];
 }
 
 /** Full routes for the 8 featured states (prototype JOURNEYS, lines 296–409). */
 export const journeys: Record<FeaturedAb, Journey> = {
   TN: {
-    context: 'Chennai · Tamil Nadu',
-    tagline: 'The city that learned to drink the sea.',
-    km: 250,
-    kmNote: 'Krishna water travels about 250 km down the Telugu Ganga canal from Andhra Pradesh; when it and the monsoon fail, the sea itself becomes the backup source.',
-    signature: 'Rain, reservoir, river and the sea — four sources for one tap.',
+    context: "Chennai · Tamil Nadu",
+    tagline: "The city that added the sea to its sources.",
+    km: 177,
+    kmNote: "Krishna water runs about 177 km by open canal from Kandaleru reservoir in Andhra Pradesh to Poondi lake; desalinated seawater supplies part of the city every day.",
+    signature: "Rain-fed lakes, a distant river, groundwater and the sea, all for one city’s taps.",
     stages: [
-      { facility: 'Rain, reservoir, river — and the sea', detail: 'Chennai leans on the north-east monsoon, four city reservoirs, Krishna water piped ~250 km from Andhra, and — when those fail — two seawater desalination plants on the coast.' },
-      { facility: 'Poondi · Red Hills · Cholavaram · Chembarambakkam', detail: 'The four reservoirs hold the year’s supply. In June 2019 they fell to almost nothing and Chennai publicly counted down to “Day Zero.”' },
-      { facility: 'Conventional plants + reverse osmosis', detail: 'Reservoir water is filtered and chlorinated the usual way; seawater is forced through RO membranes at high pressure to strip out the salt.' },
-      { facility: 'Metrowater mains — and a fleet of lorries', detail: 'CMWSSB pipes reach much of the city; where they don’t, or run dry, thousands of water tankers finish the last mile every single day.' },
-      { facility: 'Rooftop harvest + a household sump', detail: 'Rainwater harvesting has been mandatory on every building since 2003; homes store what they get in sumps and rooftop tanks, and book tankers to top up.' },
-      { facility: 'Supply on alternate days', detail: 'Most neighbourhoods receive piped water intermittently; the poorest still buy it by the pot when the tanker arrives.' },
+      { facility: "Rain, lakes, a distant river and the sea", detail: "Chennai’s lakes fill mainly in the north-east monsoon, which brings about half of Tamil Nadu’s yearly rain; Krishna water arrives by a 177 km open canal, and three desalination plants supply part of the city daily." },
+      { facility: "Poondi · Red Hills · Cholavaram · Chembarambakkam · Thervoy Kandigai · Veeranam", detail: "The lakes carry the city through the dry months. On 21 June 2019 the four main reservoirs held 0.2% of capacity; the press called it Chennai’s “Day Zero,” though officials ran no countdown." },
+      { facility: "Conventional plants and reverse osmosis", detail: "Lake water is filtered and chlorinated in conventional plants; seawater is pushed through reverse-osmosis membranes at high pressure to remove the salt." },
+      { facility: "Metro Water mains and a fleet of tanker lorries", detail: "Chennai Metro Water (CMWSSB) pipes reach much of the city; where they don’t, or run short, Metro Water runs about 3,200 tanker trips a day (May 2026)." },
+      { facility: "Rooftop harvesting and a household sump", detail: "A 2003 state law made rainwater harvesting compulsory for buildings, on pain of losing the water connection; homes store water in sumps and rooftop tanks and book tankers to top up." },
+      { facility: "Rationed, and uneven street by street", detail: "Supply varies by street: parts of Kolathur get water three days a week, and in Pulianthope families get about 100 litres every other day from a tanker and buy cans for the rest." },
     ],
     loss: {
-      title: 'One monsoon, and a coast for backup',
+      title: "One monsoon, and the sea every day",
       points: [
-        'A single failed monsoon can empty all four reservoirs at once.',
-        'Desalination is energy-hungry and returns hot brine to the sea.',
-        'The 2019 “Day Zero” showed just how thin the margin really is.',
+        "After the poor 2018 monsoon, Puzhal and Cholavaram lakes dried up completely by June 2019.",
+        "Desalination is energy-hungry, about 100 megawatts for the planned 400-million-litre-a-day plant, and returns very salty brine to the sea.",
+        "In June 2019 the four main lakes fell to 0.2% of capacity, which shows how thin the margin is.",
       ],
     },
+    sources: [
+      { title: "DT Next: Chennai's three desalination plants and daily supply (3 Sept 2026)", url: "https://www.dtnext.in/news/chennai/new-desal-plant-to-reduce-chennais-dependence-on-monsoon" },
+      { title: "DT Next: Krishna canal runs 177 km from Kandaleru to Poondi (30 Aug 2026)", url: "https://www.dtnext.in/news/tamilnadu/tamil-nadu-residents-seek-krishna-canal-repairs-before-monsoon-2" },
+      { title: "NASA Earth Observatory: Chennai's four reservoirs at 0.2% capacity, June 2019", url: "https://science.nasa.gov/earth/earth-observatory/water-shortages-in-india-145242" },
+      { title: "Tamil Nadu Municipal Laws (Second Amendment) Act, 2003: rainwater harvesting mandate", url: "https://www.legitquest.com/act/tamil-nadu-municipal-laws-second-amendment-act-2003/4380" },
+    ],
   },
   RJ: {
-    context: 'Jaipur & the Thar · Rajasthan',
-    tagline: 'Where water walks miles to reach you.',
-    km: 640,
-    kmNote: 'The Indira Gandhi Canal carries Sutlej–Beas water roughly 640 km from Harike in Punjab into the desert — one of the longest such lifelines on Earth.',
-    signature: 'A 640-km canal, and a woman’s two pots — the same last mile.',
+    context: "Jaipur & the Thar · Rajasthan",
+    tagline: "Half its rural homes still had no tap in January 2025.",
+    km: 649,
+    kmNote: "The Indira Gandhi Canal carries Sutlej and Beas water from Harike barrage in Punjab: a 204 km feeder, then a 445 km main canal into the Thar, one of India’s biggest canal projects.",
+    signature: "A 649 km canal, and still a pot carried home.",
     stages: [
-      { facility: 'Deep borewells, a desert canal, and the rain', detail: 'Villages tap ancient, often fluoride-rich aquifers; the Indira Gandhi Canal drags Himalayan river water 640 km into the Thar; and every roof tries to catch the monsoon.' },
-      { facility: 'Household tankas & canal reservoirs', detail: 'Underground rain cisterns (tankas) and old stepwells store what little falls; the Bisalpur reservoir supplies Jaipur from afar.' },
-      { facility: 'Defluoridation & RO — where it exists', detail: 'Community RO and defluoridation units treat the worst water; many hamlets still drink untreated borewell water straight from the ground.' },
-      { facility: 'Long pipelines and tanker fleets', detail: 'Rural pipelines stretch for miles; in the driest blocks, water arrives by tanker — or on the heads of women and girls who walk for it.' },
-      { facility: 'The household tanka & matka', detail: 'A home’s underground tanka and clay matka are the real reservoir; a village overhead tank if the pipe has finally reached.' },
-      { facility: 'Intermittent, or none at all', detail: 'In the hardest blocks there is no tap at all — only a delivery schedule, a queue, and a long carry home.' },
+      { facility: "Deep borewells, a desert canal, and the rain", detail: "Villages pump groundwater, and 43% of CGWB’s Rajasthan samples exceeded the fluoride limit; the Indira Gandhi Canal brings Sutlej and Beas water 649 km into the Thar; tankas store the rain." },
+      { facility: "Household tankas and the Bisalpur dam", detail: "Underground cisterns called tankas hold a family’s drinking water in the Thar; Jaipur pipes water from the Bisalpur dam, 120 km away." },
+      { facility: "Defluoridation and RO, where they exist", detail: "Community RO and defluoridation units treat some of the worst water, but in April 2024 over half of Rajasthan’s quality-affected habitations still had no JJM coverage (CAG)." },
+      { facility: "Long pipelines, tankers, and a walk", detail: "Rural pipelines run long distances. Where water is not piped to the home, a woman usually fetches it: in 71% of such households across India (NFHS-5)." },
+      { facility: "The household tanka and matka", detail: "In the Thar, a family’s underground tanka is often its drinking-water store; where the pipe has reached, a village overhead tank feeds the taps." },
+      { facility: "Intermittent, or none at all", detail: "In January 2025 only 49.61% of rural households had a tap connection, and Rajasthan ranked 30th to 34th of 34 in the Jal Jeevan Survekshan (CAG)." },
     ],
     loss: {
-      title: 'The longest carry in India',
+      title: "Half the homes, no tap yet",
       points: [
-        'High fluoride causes crippling, irreversible skeletal fluorosis.',
-        'Distances to a safe source are the greatest anywhere in the country.',
-        'The whole system leans on one canal and one fickle monsoon.',
+        "Years of high-fluoride water can cause skeletal fluorosis; WHO says the crippling form usually needs over 10 mg per litre.",
+        "Rajasthan has India’s highest share of groundwater samples over the fluoride limit: 43%.",
+        "The west leans on one canal, and Jaipur on the rain-fed Bisalpur dam, which never filled between 2007 and 2010 (CAG).",
       ],
     },
+    sources: [
+      { title: "CAG: Performance audit of Jal Jeevan Mission in Rajasthan, executive summary (2026)", url: "https://cag.gov.in/uploads/download_audit_report/2026/3.-Executive-Summary-06a87f03eeec952.22369051.pdf" },
+      { title: "CGWB: Annual Ground Water Quality Report 2024 (fluoride, sec. 4.3)", url: "https://cdnbbsr.s3waas.gov.in/s3a70dc40477bc2adceef4d2c90f47eb82/uploads/2024/12/202412311183956696.pdf" },
+      { title: "IWAI: Feasibility report, Indira Gandhi Canal (NW-45), canal lengths", url: "https://iwai.gov.in/sites/default/files/2024-06/nw-45_final_fr_igl_canal.pdf" },
+      { title: "CAG Rajasthan Civil 2010, ch. 2: Drinking water supply in Jaipur (Bisalpur)", url: "https://www.cag.gov.in/uploads/download_audit_report/2010/Rajasthan_Civil_2010_Chapter-2.pdf" },
+    ],
   },
   DL: {
-    context: 'Delhi · National Capital Territory',
-    tagline: 'A capital that imports almost all its water.',
-    km: 200,
-    kmNote: 'The Upper Ganga Canal brings water ~200 km from Haridwar; between it, the Yamuna and Sutlej water via Haryana, Delhi imports roughly 90% of its supply.',
-    signature: 'Two hundred kilometres of borrowed river, then a leaking grid.',
+    context: "Delhi · National Capital Territory",
+    tagline: "A capital that brings about nine-tenths of its piped water from other states.",
+    km: null,
+    kmNote: "The Upper Ganga Canal carries Ganga water from Haridwar to Muradnagar, where a pipeline takes it to Delhi; with Yamuna and Bhakra-Beas water, about 90% of the Delhi Jal Board’s (DJB) supply comes from other states.",
+    signature: "Borrowed rivers, then a grid where half the water goes unbilled.",
     stages: [
-      { facility: '≈90% imported river water', detail: 'Delhi drinks the Yamuna, the Upper Ganga Canal from Haridwar, and Sutlej water via Haryana’s Munak canal — over a falling water table underneath.' },
-      { facility: 'Wazirabad pond & feeder canals', detail: 'The Yamuna is held at the Wazirabad barrage; feeder canals carry upstream water down to the treatment plants.' },
-      { facility: 'Nine plants — Wazirabad, Sonia Vihar, Bhagirathi…', detail: 'When ammonia from upstream pollution spikes, plants throttle back or shut, and taps run dry across whole districts.' },
-      { facility: 'A vast, leaky grid + the tanker', detail: 'The Delhi Jal Board network loses more than 40% before it reaches a tap; unauthorised colonies wait on the water tanker.' },
-      { facility: 'Sumps, rooftop tanks & booster pumps', detail: 'Almost every home pulls the intermittent supply into an underground sump and pushes it up to a rooftop tank.' },
-      { facility: 'Hours a day — and deeply unequal', detail: 'A few zones get near-round-the-clock water; much of the city gets a couple of hours; the edges get a tanker.' },
+      { facility: "About 90% river water from other states", detail: "Delhi draws Yamuna water released in Haryana, Bhakra-Beas water through the Munak canals and Ganga water from the Upper Ganga Canal, while groundwater has fallen 20 to 30 metres in places." },
+      { facility: "Wazirabad pond and feeder canals", detail: "The Yamuna is held at the Wazirabad pond; when its level fell short on 27% of days in 2017-22, two plants could not run at full capacity (CAG)." },
+      { facility: "Nine plants, from Wazirabad to Sonia Vihar", detail: "When ammonia from upstream spikes at Wazirabad, the Wazirabad and Chandrawal plants cut output, and DJB warns of low pressure across their areas." },
+      { facility: "15,000 km of mains, and the tanker", detail: "About half of DJB’s water, 51-53% in 2017-22, earns no revenue (CAG); areas without pipes rely on some 1,240 tankers a day." },
+      { facility: "Sumps, rooftop tanks and pumps", detail: "Many homes store the intermittent supply in sumps and rooftop tanks; NDMC calls booster pumps fitted directly on supply lines illegal." },
+      { facility: "A few hours a day, and unequal", detail: "Homes get about four hours of water a day on average; CAG found shortfalls far worse in Seemapuri, Burari and Mehrauli than in Greater Kailash or Malviya Nagar." },
     ],
     loss: {
-      title: 'Borrowed water, leaking grid',
+      title: "Borrowed water, leaking grid",
       points: [
-        'More than 40% is “non-revenue water” — lost to leaks and theft.',
-        'Ammonia spikes in the Yamuna shut treatment plants without warning.',
-        'Supply is split unequally, colony by colony.',
+        "In 2017-22, 51-53% of DJB’s water earned no revenue, against a 20% benchmark (CAG).",
+        "Ammonia spikes in the Yamuna cut output at the Wazirabad and Chandrawal plants.",
+        "Supply is split unequally, colony by colony.",
       ],
     },
+    sources: [
+      { title: "CAG Report No. 3 of 2025: Functioning of Delhi Jal Board", url: "https://cag.gov.in/webroot/uploads/download_audit_report/2025/Delhi_PA-Report-on-3_DJB_English-069c2836793c603.23213132.pdf" },
+      { title: "Delhi Jal Board press note on Yamuna ammonia, 21 Jan 2026", url: "https://delhijalboard.delhi.gov.in/sites/default/files/Jalboard/press_releases/21012026.pdf" },
+      { title: "ORF: Exploring ways to fill Delhi's unmet water needs", url: "https://www.orfonline.org/index.php/research/exploring-ways-to-fill-delhi-s-unmet-water-needs" },
+    ],
   },
   KL: {
-    context: 'Kochi & the coast · Kerala',
-    tagline: 'Drowning in rain, thirsty by March.',
-    km: 45,
-    kmNote: 'Distance isn’t the problem here — Kerala’s short, steep rivers reach the sea within ~48 hours. The challenge is holding on to the water long enough to use it.',
-    signature: 'Three metres of rain a year, and a dry tap in summer.',
+    context: "Kochi & the coast · Kerala",
+    tagline: "One of India’s wettest states, and still a state of wells.",
+    km: null,
+    kmNote: "Distance isn’t the problem here. Kerala’s rivers are short and steep, and a CWRDM scientist estimated in 2019 that rain reaches the sea within about 22 hours.",
+    signature: "Nearly three metres of rain a year, and the well is still the main tap.",
     stages: [
-      { facility: '44 rivers, three metres of rain — and a well in the yard', detail: 'Kerala gets India’s heaviest rainfall, but its rivers are short and steep and reach the sea within a day or two; most homes still draw from an open dug well.' },
-      { facility: 'Almost none — the rain runs to the sea', detail: 'City reservoirs aside, little is stored; the household well is the real reservoir, refilled each monsoon and drawn down by March.' },
-      { facility: 'Kerala Water Authority plants', detail: 'The Aluva plant on the Periyar treats water for Kochi; the countless private wells are never treated at all.' },
-      { facility: 'KWA pipes beside millions of private wells', detail: 'Piped supply serves the towns; elsewhere it’s a well per household, or a small gravity-fed local scheme.' },
-      { facility: 'The yard well + a rooftop tank', detail: 'Homes lift from the well and store on the roof; rooftop rain is channelled back down to recharge the well (Mazhapolima).' },
-      { facility: 'Piped in town, a bucket elsewhere — dry by March', detail: 'City taps run; village homes dip the well — and by the pre-monsoon summer, both can fall worryingly low.' },
+      { facility: "44 rivers, nearly three metres of rain, and a well in the yard", detail: "Kerala is one of India’s top states for rainfall, but its rivers are short and steep; in 2011, 62% of households drew drinking water mainly from a well." },
+      { facility: "Dams for power, wells for drinking", detail: "Most big dams belong to the electricity board; for drinking water, rural Kerala depends on the household well (CAG)." },
+      { facility: "Kerala Water Authority plants", detail: "Four Kerala Water Authority plants at Aluva treat 225 million litres a day from the Periyar for Kochi. Household wells are seldom chlorinated enough; a Trivandrum study found coliform bacteria in 73% of them." },
+      { facility: "KWA pipes beside the household well", detail: "Tap connections reached 52% of rural homes by March 2024, up from under 25% in 2019; many of the rest still rely on wells (CAG)." },
+      { facility: "The yard well and a rooftop tank", detail: "Homes pump from the well to a rooftop tank; in Thrissur, the Mazhapolima scheme, begun in 2008, pipes rooftop rain back into wells." },
+      { facility: "Piped in town, a well elsewhere", detail: "Three in four Keralites have drinking water on their premises, from 41% in Idukki to 85% in Kollam (CAG)." },
     ],
     loss: {
-      title: 'Drowning in rain, thirsty by March',
+      title: "Plenty of rain, too little kept",
       points: [
-        'The gap is storage and treatment, not rainfall.',
-        'Open wells and the 2018 floods drive bacterial contamination.',
-        'The coast fights salinity as wells turn brackish.',
+        "Rain is plentiful; keeping it in the ground and making well water safe are the gaps.",
+        "Septic tanks close to wells spread coliform, and the 2018 floods filled many wells with dirty water.",
+        "Near river mouths, seawater pushes in each summer and turns some coastal wells brackish.",
       ],
     },
+    sources: [
+      { title: "CAG: Jal Jeevan Mission in Kerala, Report No. 10 of 2025, executive summary", url: "https://cag.gov.in/uploads/download_audit_report/2025/5.Executive-Summary-0699d4ee5311f02.68851137.pdf" },
+      { title: "KWA for ADB: New Aluva WTP due-diligence report (Aug 2023), existing plants on the Periyar", url: "https://www.adb.org/sites/default/files/project-documents/49106/49106-006-sddr-en.pdf" },
+      { title: "IMD: Mean rainfall over met sub-divisions, 1971-2020 (Kerala 289 cm)", url: "https://mausam.imd.gov.in/responsive/pdf_viewer_css/met1/Chapter-3%20page%2037-51/Chapter-3.1.pdf" },
+      { title: "Ananth et al. 2018, Environmental Health Insights: contamination of household open wells, Trivandrum", url: "https://doi.org/10.1177/1178630218806892" },
+    ],
   },
   MH: {
-    context: 'Mumbai · Maharashtra',
-    tagline: 'Water that arrives by gravity, from 100 km away.',
-    km: 100,
-    kmNote: 'Mumbai’s water falls by gravity from seven lakes over 100 km away in the Western Ghats — then is pumped back up into the city’s towers.',
-    signature: 'A hundred kilometres downhill, then up forty floors.',
+    context: "Mumbai · Maharashtra",
+    tagline: "Lakes up to 110 km away, and half the water pumped on the way.",
+    km: 110,
+    kmNote: "Tansa lake lies about 110 km north of the city. Tansa and Vaitarna water flows by gravity, but Bhatsa water, about half the supply, is pumped twice before it arrives.",
+    signature: "Gravity from the old lakes, pumps for the newest, then pumps again up the towers.",
     stages: [
-      { facility: 'Seven lakes in the Western Ghats', detail: 'Mumbai’s water comes from seven reservoirs — Bhatsa, Upper & Middle Vaitarna, Modak Sagar, Tansa, Vihar and Tulsi — some more than 100 km from the city.' },
-      { facility: 'A whole year’s supply in the hills', detail: 'Those seven lakes hold the entire annual supply; a weak monsoon over them means city-wide cuts the following summer.' },
-      { facility: 'Bhandup — among Asia’s largest plants', detail: 'The Bhandup complex and Panjrapur treat the incoming water before it enters the city’s network.' },
-      { facility: 'Gravity tunnels into the island city', detail: 'Vast tunnels and trunk mains carry the water downhill into Mumbai with almost no pumping at all.' },
-      { facility: 'Society sumps, then up forty floors', detail: 'Building sumps and pumps lift the water into overhead tanks at the top of the high-rises.' },
-      { facility: 'Good in the core — priced by geography', detail: 'The island city has one of India’s better supplies; a slum household often pays far more per litre than the tower beside it.' },
+      { facility: "Seven lakes, five of them in the hills", detail: "Mumbai draws on seven reservoirs: Bhatsa, Upper and Middle Vaitarna, Modak Sagar, Tansa, Vihar and Tulsi. Bhatsa alone supplies about half, and Tansa lies about 110 km north." },
+      { facility: "A year's supply, counted on 1 October", detail: "The city corporation (BMC) needs about 14.47 lakh million litres in the seven lakes on 1 October to last the year; when the monsoon falls short, it cuts supply, as with the 10% cut from 15 May 2026." },
+      { facility: "Bhandup, Asia's largest plant when it opened in 1981", detail: "Bhatsa water is treated at Panjrapur; the rest is treated at the Bhandup complex, rated at 2,810 million litres a day." },
+      { facility: "Tunnels and trunk mains into the city", detail: "About 100 km of tunnels and trunk mains carry treated water into the city. It is pumped into a balancing reservoir at Bhandup and then flows by gravity to the service reservoirs." },
+      { facility: "Building sumps, then rooftop tanks", detail: "Supply comes for a few hours a day in each zone, so buildings store it in sumps and pump it to rooftop tanks." },
+      { facility: "Rationed by type of home", detail: "BMC allocates 135 litres per person a day to residential buildings and 45 to slums. In one unrecognised slum, households paid 52 to 206 times the municipal rate." },
     ],
     loss: {
-      title: 'A hundred kilometres, then a slum tap',
+      title: "Far lakes, then a slum tap",
       points: [
-        'Roughly a quarter to a third leaks from the mains.',
-        'Contamination creeps in where pipes run through slums.',
-        'Rural Marathwada — the same state — survives on drought tankers.',
+        "About a third of supply is unaccounted for, though BMC puts actual leakage at 6 to 7%.",
+        "With water flowing only a few hours a day, empty pipes draw in sewage, and slum pipes suffer most.",
+        "In the dry summer of 2024, Marathwada, in the same state, needed 1,758 tankers for 1,193 villages.",
       ],
     },
+    sources: [
+      { title: "MCGM, Water Supply Projects and Water Distribution System: Operation & Maintenance (handbook)", url: "https://cdem.somaiya.edu/media/pdf/Water%20hand%20book%20.pdf" },
+      { title: "Free Press Journal, BMC says Mumbai could recover nearly 400 MLD by cutting distribution losses (1 Oct 2026)", url: "https://www.freepressjournal.in/mumbai/bmc-says-mumbai-could-recover-nearly-400-mld-water-by-cutting-distribution-losses-10-per-cent" },
+      { title: "Subbaraman et al., The social ecology of water in a Mumbai slum, BMC Public Health (2013)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3599692/" },
+      { title: "Free Press Journal, BMC charts mega water supply expansion (27 Sep 2025)", url: "https://www.freepressjournal.in/mumbai/mumbai-news-bmc-charts-mega-water-supply-expansion-with-dams-desalination-reuse-projects-to-meet-soaring-demand" },
+    ],
   },
   PB: {
-    context: 'Punjab',
-    tagline: 'The breadbasket is drinking its own future.',
-    km: 200,
-    kmNote: 'Canal water travels ~150–250 km from the Bhakra dams; but the deeper story here is depth — the drinking-water table falls about a metre every year.',
-    signature: 'Free power, a falling table — and a switch back to the canal.',
+    context: "Punjab",
+    tagline: "The breadbasket is drawing more water than the rain puts back.",
+    km: null,
+    kmNote: "No single canal leg could be sourced for Punjab’s drinking water. The deeper story is depth: the water table has fallen about half a metre a year on average (Rajya Sabha reply, 2024).",
+    signature: "Free power, a falling table, and a slow switch back to canal water.",
     stages: [
-      { facility: 'Canals for the fields, deep tubewells for the glass', detail: 'Bhakra-system canals irrigate Punjab’s farms; for drinking, most homes pump deep groundwater — and the table drops about a metre a year.' },
-      { facility: 'Bhakra & Pong reservoirs', detail: 'Built to irrigate, the great dams store river water; the drinking aquifer is “stored” underground, and steadily shrinking.' },
-      { facility: 'A shift to canal water & RO', detail: 'New surface-water plants and community RO units aim to escape uranium- and nitrate-laden groundwater.' },
-      { facility: 'Rural piped schemes to village tanks', detail: 'Jal Jeevan pipelines feed village overhead tanks right across the state.' },
-      { facility: 'The village overhead tank', detail: 'An OHSR (overhead service reservoir) and household storage hold each village’s daily share.' },
-      { facility: 'Access rising — quality the fight now', detail: 'Piped coverage is climbing fast; the battle has shifted from getting water to making it safe to drink.' },
+      { facility: "Canals for the fields, tubewells for the glass", detail: "Bhakra canals irrigate the farms, but rural drinking water is mostly pumped groundwater: 364 million cubic metres a year against 82 from surface water." },
+      { facility: "Bhakra and Pong reservoirs", detail: "The dams were built for irrigation and power. Below ground, Punjab pumps out 156% of what the aquifer gets back each year." },
+      { facility: "A shift to canal water and RO", detail: "Where wells fail tests for uranium, nitrate or fluoride, the state installs RO plants for now and builds canal-water plants, like Patiala's for 316 villages, for the long term." },
+      { facility: "Rural piped schemes to village tanks", detail: "Every Punjab village was certified as having tap water in April 2023, fed through about 8,500 village reservoirs." },
+      { facility: "The village overhead tank", detail: "An overhead service reservoir in each village holds the day's supply." },
+      { facility: "Taps everywhere, quality the fight now", detail: "Every village now has piped water, but in 2024 only 79% of household samples passed bacteriological tests, and 20 districts have quality-affected habitations." },
     ],
     loss: {
-      title: 'Drinking its own future',
+      title: "Drinking its own future",
       points: [
-        'Uranium, nitrate and pesticides taint the groundwater.',
-        'The water table is in free-fall under paddy farming.',
-        'Free power keeps the pumps — and the decline — running.',
+        "Uranium, nitrate and fluoride exceed safe limits in parts of the groundwater.",
+        "Paddy pumping draws out 156% of yearly recharge, and the table falls about half a metre a year.",
+        "Free power for 14 lakh farm tubewells, Rs 10,000 crore in 2025-26, keeps the pumps running.",
       ],
     },
+    sources: [
+      { title: "The Tribune, Water table depleting fast in Punjab (Rajya Sabha reply, 25 Jul 2024)", url: "https://www.tribuneindia.com/news/punjab/in-parliament-water-table-depleting-fast-in-punjab-65-wells-register-fall-642975/" },
+      { title: "CGWB, Annual Ground Water Quality Report 2024", url: "https://cdnbbsr.s3waas.gov.in/s3a70dc40477bc2adceef4d2c90f47eb82/uploads/2024/12/202412311183956696.pdf" },
+      { title: "Jal Jeevan Mission, Functionality Assessment of Household Tap Connections 2024: Punjab", url: "https://jaljeevanmission.gov.in/sites/default/files/2025-12/FHTC_Punjab_State%20Report.pdf" },
+      { title: "The Tribune, Punjab spent Rs 1.25 lakh crore on free farm power since rollout (22 Apr 2025)", url: "https://www.tribuneindia.com/news/punjab/punjab-spent-rs-1-34-lakh-crore-on-free-farm-power-since-rollout" },
+    ],
   },
   GJ: {
-    context: 'Gujarat',
-    tagline: 'One dam, one canal, a whole state’s tap.',
+    context: "Gujarat",
+    tagline: "One dam, one canal, half a state's villages.",
     km: 458,
-    kmNote: 'The Narmada Main Canal runs about 458 km; its branches carry water more than 700 km into arid Kutch and Saurashtra — one of the largest canal networks on Earth.',
-    signature: '458 kilometres of concrete canal, from one dam to your kitchen.',
+    kmNote: "The Narmada Main Canal runs 458 km. Water bound for Kutch leaves it at km 386 and runs up to 360 km more along the Kachchh Branch Canal.",
+    signature: "458 kilometres of lined canal, then pipelines to the village sump.",
     stages: [
-      { facility: 'One river, one dam', detail: 'The Narmada, dammed at Sardar Sarovar, feeds one of the world’s largest canal networks; local groundwater is often saline.' },
-      { facility: 'Sardar Sarovar + a branching grid', detail: 'The reservoir and a spreading grid of canals and balancing tanks store and move the water across the whole state.' },
-      { facility: 'Plants along the canal grid', detail: 'Treatment plants sit along the canal before the water enters the statewide bulk pipelines.' },
-      { facility: 'A statewide bulk-pipeline grid', detail: 'WASMO’s pipeline grid carries Narmada water to some three-quarters of Gujarat — deep into arid Kutch and Saurashtra.' },
-      { facility: 'Village sumps & overhead tanks', detail: 'Villages draw their share off the grid into local sumps and overhead tanks.' },
-      { facility: 'One of India’s strongest piped stories', detail: 'Where the grid reaches, the tap runs — a rare tale of near-universal piped coverage.' },
+      { facility: "One river, one dam", detail: "The Narmada, dammed at Sardar Sarovar, feeds a canal Gujarat calls the world's biggest lined irrigation canal. One in five groundwater samples is too salty to drink." },
+      { facility: "Sardar Sarovar and a branching grid", detail: "The reservoir feeds a canal network of about 64,000 km built so far, out of about 70,000 km planned." },
+      { facility: "Treatment plants on the pipeline grid", detail: "Bulk pipelines carry raw canal water; the Water Supply Board treats it in regional schemes and pipes it to each village sump." },
+      { facility: "A statewide bulk-pipeline grid", detail: "Gujarat Water Infrastructure Ltd's bulk pipelines carry Narmada water to about half of Gujarat's villages, many in Kutch and Saurashtra." },
+      { facility: "Village sumps and overhead tanks", detail: "Each village takes its share into an underground sump, and its water committee runs the pipes from there." },
+      { facility: "Taps everywhere, water less so", detail: "Nearly every rural home has a working tap, but in 2024 only 59% got 55 litres a person a day and only 47% of samples passed bacterial tests." },
     ],
     loss: {
-      title: 'A whole state on one river',
+      title: "Half a state on one river",
       points: [
-        'Coastal aquifers turn saline as the sea intrudes.',
-        'Fluoride pockets persist stubbornly inland.',
-        'Leaning a whole state on a single dam is its own kind of risk.',
+        "Seawater is pushing into coastal aquifers where pumping exceeds recharge.",
+        "About one in seven groundwater samples exceeds the fluoride limit.",
+        "About half the state’s villages drink from one river, a single point of failure.",
       ],
     },
+    sources: [
+      { title: "CAG, Performance Audit: Implementation of Rural Drinking Water Supply Programme in Gujarat (Report 2017-18, ch.2)", url: "https://cag.gov.in/uploads/download_audit_report/2020/ARG&SS2017-18%20Eng%20-CHAPTER-2-05f8d7b33a061c8.89292249%20(2)-06012d793b5d1b3.27545067.pdf" },
+      { title: "Jal Jeevan Mission, Functionality Assessment of Household Tap Connections 2024: Gujarat", url: "https://jaljeevanmission.gov.in/sites/default/files/2025-12/FHTC_Gujarat_State%20Report.pdf" },
+      { title: "Government of Gujarat (NRI portal), Contemporary Gujarat: Narmada Main Canal", url: "https://nri.gujarat.gov.in/Home/ContemporaryGujarat" },
+      { title: "CGWB, Annual Ground Water Quality Report 2024", url: "https://cdnbbsr.s3waas.gov.in/s3a70dc40477bc2adceef4d2c90f47eb82/uploads/2024/12/202412311183956696.pdf" },
+    ],
   },
   WB: {
-    context: 'Kolkata & the delta · West Bengal',
-    tagline: 'Clear water that can carry a slow poison.',
+    context: "Kolkata and the delta · West Bengal",
+    tagline: "Clear water that can carry a slow poison.",
     km: 40,
-    kmNote: 'Kolkata’s river source is close (~40 km to Palta). The distance that matters here runs downward — into arsenic-laden shallow aquifers directly beneath people’s homes.',
-    signature: 'The poison is invisible, odourless, and decades old.',
+    kmNote: "Treated river water travels about 40 km from Palta into Kolkata. The distance that matters runs down: arsenic sits in aquifers within 100 m of the surface.",
+    signature: "Arsenic was first found in Bengal's groundwater in 1980, and it is still there.",
     stages: [
-      { facility: 'A great river up top, poison underneath', detail: 'Kolkata drinks the Ganga (Hooghly), drawn at Palta; across the delta, millions pump shallow groundwater — the water that carries arsenic.' },
-      { facility: 'Palta intake & delta ponds', detail: 'River water is settled at the Palta works; villages rely on ponds and tanks between the tubewells.' },
-      { facility: 'Palta & Garden Reach + arsenic units', detail: 'The city plants treat river water; district arsenic-removal units try to keep pace out in the villages.' },
-      { facility: 'City network + a shift off tubewells', detail: 'Kolkata’s KMC grid runs on treated river water; rural schemes move households off arsenic-tainted tubewells onto piped surface water.' },
-      { facility: 'Overhead tanks — and the hand-pump', detail: 'Cities store in overhead tanks; in the delta the hand-pump is both the source and the risk.' },
-      { facility: 'Treated river in the city, a slow fix in the delta', detail: 'Kolkata gets clean piped water; the countryside is slowly migrating away from the poisoned shallow well.' },
+      { facility: "A great river up top, arsenic underneath", detail: "Kolkata drinks the Hooghly, drawn at Palta and Garden Reach. Across the delta, rural supply still leans on groundwater, and 1.09 crore people live in arsenic-affected blocks." },
+      { facility: "The Palta intake", detail: "River water is settled and filtered at Palta, Kolkata's oldest works. In villages, two of every three scheme sources are wells." },
+      { facility: "Palta and Garden Reach, plus arsenic plants", detail: "The city plants treat river water. In two worst-hit districts, 73% of people on groundwater taps had no arsenic removal plant (CAG, 2025)." },
+      { facility: "City network and a shift off tubewells", detail: "Kolkata's grid runs mostly on treated river water. In two worst-hit districts, fewer than half of people with taps get surface water; the rest still get groundwater." },
+      { facility: "Overhead tanks, and the hand-pump", detail: "In the delta the hand-pump is still a main source: a third of samples from two districts failed the arsenic limit." },
+      { facility: "Treated river in the city, a slow fix in the delta", detail: "Kolkata's taps run mostly on treated river water. In the countryside, only 41% of households had a tap by December 2023." },
     ],
     loss: {
-      title: 'An invisible, decades-old poison',
+      title: "A decades-old poison",
       points: [
-        'The world’s most-studied arsenic crisis is still not solved.',
-        'Iron makes water unpalatable long before it is unsafe.',
-        'Sundarbans wells turn salty with every storm surge.',
+        "Arsenic still affects 83 blocks and about 1.09 crore people, and reported arsenicosis cases rose from 125 to 339 a year.",
+        "Iron, found above limits in 21 districts, spoils taste and colour well before it harms health.",
+        "After Cyclone Amphan in 2020, Sundarbans hand-pumps gave brackish water and ponds turned salty.",
       ],
     },
+    sources: [
+      { title: "CAG, Performance Audit on containing water pollution in West Bengal, ch.6 Ground Water Quality Management (2025)", url: "https://cag.gov.in/uploads/download_audit_report/2025/Chapter-6_English-06a672c753232f0.12861631.pdf" },
+      { title: "CGWB, Annual Ground Water Quality Report 2024 (s.4.7 Arsenic)", url: "https://cdnbbsr.s3waas.gov.in/s3a70dc40477bc2adceef4d2c90f47eb82/uploads/2024/12/202412311183956696.pdf" },
+      { title: "Kolkata Municipal Corporation, Indira Gandhi Water Treatment Plant, Palta", url: "https://www.kmcgov.in/KMCPortal/jsp/IndiraGandhi.jsp" },
+      { title: "Jal Jeevan Mission, Functionality Assessment of Household Tap Connections 2024: West Bengal", url: "https://jaljeevanmission.gov.in/sites/default/files/2025-12/FHTC_West%20Bengal_State%20Report.pdf" },
+    ],
   },
 };
 
@@ -355,19 +349,20 @@ export function hasRoute(ab: string): ab is FeaturedAb {
 // network lengths. Verify before citing."
 // ---------------------------------------------------------------------------
 
-/** Bar-scale denominator: the longest route (RJ, 640 km). */
-export const compareMax = 640;
+/** Routes with a sourced distance, longest first (Delhi, Kerala and Punjab
+ *  have no single sourced long leg, so they carry km: null and stay off the chart). */
+export const compareOrder: FeaturedAb[] = featured
+  .filter((ab) => journeys[ab].km !== null)
+  .sort((x, y) => (journeys[y].km ?? 0) - (journeys[x].km ?? 0));
 
-/** Rows whose km value gets the ' *' footnote marker — KL (the fight is
- *  storage, not distance) and WB (the danger is arsenic underfoot). */
-export const compareStarred: FeaturedAb[] = ['KL', 'WB'];
+/** Bar-scale denominator: the longest charted route. */
+export const compareMax: number = Math.max(...compareOrder.map((ab) => journeys[ab].km ?? 0));
+
+/** Rows whose km value gets the ' *' footnote marker. */
+export const compareStarred: FeaturedAb[] = ['WB'];
 
 /** Suffix appended to the km label of starred rows (note the leading space). */
 export const compareStarSuffix = ' *';
-
-/** Row order: `featured` sorted by km descending (stable sort, so DL keeps
- *  its place before PB at the 200 km tie — matches the prototype exactly). */
-export const compareOrder: FeaturedAb[] = ['RJ', 'GJ', 'TN', 'DL', 'PB', 'MH', 'KL', 'WB'];
 
 // ---------------------------------------------------------------------------
 // Copy strings buried in the logic class (renderVals(), lines 576–622) that

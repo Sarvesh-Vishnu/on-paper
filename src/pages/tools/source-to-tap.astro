@@ -13,14 +13,16 @@ import {
   compareOrder,
   compareStarred,
   compareStarSuffix,
+  neerSources,
 } from '../../data/source-to-tap';
+import { stageLine, contLine } from '../../data/water';
 
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site
   ? new URL(`${base}tools/source-to-tap/`, Astro.site).href
   : 'https://sarvesh-vishnu.github.io/on-paper/tools/source-to-tap/';
 const description =
-  'The water in your glass didn’t come from nowhere. Pick your state and trace the route it takes from source to tap — a companion to the essay Water on Paper.';
+  'Pick a state and follow the route its drinking water takes from source to tap, with sources for every step. A companion to the essay Water on Paper.';
 
 const byAb = (ab: string) => states.find((s) => s.ab === ab)!;
 const dst = byAb(defaultState);
@@ -88,7 +90,7 @@ const jsonLd = {
         <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--water-deep);margin:0 0 6px">A companion to Water on Paper</p>
         <h1 data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .08s,transform .9s cubic-bezier(.2,.6,.2,1) .08s;font-family:var(--serif);font-weight:400;font-size:clamp(4rem,16vw,15rem);line-height:.82;letter-spacing:-.02em;margin:0">Source<span style="font-style:italic;color:var(--water-deep)"> to </span>Tap</h1>
         <div style="display:flex;flex-wrap:wrap;gap:1.6em;align-items:baseline;margin-top:clamp(24px,4vh,48px)">
-          <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .16s,transform .9s cubic-bezier(.2,.6,.2,1) .16s;max-width:50ch;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink-soft);margin:0">The water in your glass didn’t come from nowhere. It was lifted from a river, a reservoir, or the rock underfoot, cleaned, and pushed — sometimes hundreds of kilometres — to reach you. This is that journey, traced state by state. <em style="font-family:var(--serif);font-style:italic;font-size:1.12em;color:var(--ink)">Where do you live?</em></p>
+          <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .16s,transform .9s cubic-bezier(.2,.6,.2,1) .16s;max-width:50ch;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink-soft);margin:0">Before it reaches a glass, water is lifted from a river, a reservoir or the rock underfoot, treated, and moved, sometimes hundreds of kilometres. This tool follows that route in full for eight states and gives a sourced snapshot for seventeen more. <em style="font-family:var(--serif);font-style:italic;font-size:1.12em;color:var(--ink)">Where do you live?</em></p>
           <p data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .24s,transform .9s cubic-bezier(.2,.6,.2,1) .24s;align-self:flex-end;font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);line-height:1.5">Source → Tap<br />↓ pick your state</p>
         </div>
       </div>
@@ -102,7 +104,7 @@ const jsonLd = {
         <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(40px,6vh,72px)">
           <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>The same six steps, everywhere</span>
           <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:18ch">Every tap is the end of a supply chain.</h2>
-          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">On paper the route is always the same six moves. In reality, each one is done differently — and fails differently — depending on where you stand.</p>
+          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">On paper the route is always the same six moves. In reality, each one is done differently, and fails differently, depending on where you stand.</p>
         </div>
         <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:5px;overflow:hidden">
           <div style="background:var(--paper);padding:22px 20px"><div style="font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--water-deep);margin-bottom:12px">01</div><h4 style="font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:0 0 .3em;line-height:1.05">Source</h4><p style="font-size:.86rem;margin:0;color:var(--ink-soft)">A river, dam, aquifer or the rain.</p></div>
@@ -119,8 +121,8 @@ const jsonLd = {
       <div style="max-width:var(--maxw);margin:0 auto">
         <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(36px,5vh,64px)">
           <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>Choose your state</span>
-          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:20ch">Pick where you live. We’ll trace the water to your tap.</h2>
-          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">Eight states, eight completely different journeys — from a desert canal 640&nbsp;km long to a city that drinks the sea. Tap a <strong style="color:var(--water-deep)">lit tile</strong> to follow its route; tap any other for a quick snapshot.</p>
+          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:20ch">Pick where you live, and follow the water to your tap.</h2>
+          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">Eight routes, each different: a 649&nbsp;km desert canal in Rajasthan, desalinated seawater in Chennai’s pipes every day, arsenic under the Bengal delta. Tap a <strong style="color:var(--water-deep)">lit tile</strong> to follow its route; tap any other for a quick snapshot.</p>
         </div>
         <div class="stap-pick-grid" style="gap:clamp(28px,4vw,56px);align-items:start">
           <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)">
@@ -133,12 +135,12 @@ const jsonLd = {
                     <button
                       class={`stap-tile${isSel ? ' is-sel' : ''}`}
                       data-ab={s.ab}
-                      title={`${s.name} — ${stress[s.stress]}`}
-                      aria-label={`${s.name} — ${stress[s.stress]}${isFeat ? '. Full route charted' : '. Snapshot only'}`}
+                      title={`${s.name}: groundwater pumped ${stageLine(s)}`}
+                      aria-label={`${s.name}: groundwater pumped ${stageLine(s)}${isFeat ? '. Full route charted' : '. Snapshot only'}`}
                       aria-pressed={isSel ? 'true' : 'false'}
                       style={`grid-column:${s.c};grid-row:${s.r};aspect-ratio:1;border-radius:4px;cursor:pointer;background:var(--s${s.stress});opacity:${isFeat ? 1 : 0.34};color:oklch(0.20 0.03 255);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(3px,0.5vw,6px);position:relative;overflow:hidden`}
                     >
-                      <span style="font-family:var(--mono);font-size:clamp(0.42rem,0.72vw,0.6rem);font-weight:500;line-height:1;opacity:.62;align-self:flex-start">{s.stress}</span>
+                      <span style="font-family:var(--mono);font-size:clamp(0.42rem,0.72vw,0.6rem);font-weight:500;line-height:1;opacity:.62;align-self:flex-start">{Math.round(s.stage)}</span>
                       <span style="font-family:var(--serif);font-size:clamp(0.95rem,1.7vw,1.45rem);line-height:.9;text-align:center;margin-top:-2px">{s.ab}</span>
                       <span style="display:flex;gap:2px;justify-content:center;height:4px">
                         {s.cont.slice(0, 4).map(() => (
@@ -154,14 +156,14 @@ const jsonLd = {
               <i style="flex:1;background:var(--s0)"></i><i style="flex:1;background:var(--s1)"></i><i style="flex:1;background:var(--s2)"></i><i style="flex:1;background:var(--s3)"></i><i style="flex:1;background:var(--s4)"></i>
             </div>
             <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);max-width:520px"><span>safe</span><span>over-exploited</span></div>
-            <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin-top:16px;max-width:44ch">Colour = groundwater pumped as a share of what can be extracted sustainably (CGWB 2025). Fully-lit tiles have a full source-to-tap route; dimmed tiles show a snapshot.</p>
+            <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin-top:16px;max-width:44ch">Colour and the small number = groundwater pumped as a % of what can be extracted sustainably (CGWB 2025). Fully-lit tiles have a full source-to-tap route; dimmed tiles show a snapshot.</p>
           </div>
           <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) .08s,transform .9s cubic-bezier(.2,.6,.2,1) .08s;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:clamp(24px,2.6vw,34px);box-shadow:0 30px 80px oklch(0.2 0.02 250 /0.08)">
             <h3 id="stap_sel_name" style="font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1;margin:0 0 4px">{dst.name}</h3>
             <p id="stap_sel_region" style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);letter-spacing:.04em;margin:0 0 18px">{dst.region} · {stress[dst.stress]}</p>
             <div style="padding:14px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px">Main source</div><div id="stap_sel_source" style="font-size:1.02rem">{dst.source}</div></div>
-            <div style="padding:14px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px">Known contaminants</div><div id="stap_sel_cont" style="font-size:1.02rem">{dst.cont.join(', ')}</div></div>
-            <div style="padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Stress level</div><span id="stap_sel_stress" style={`display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.82rem;padding:6px 13px;border-radius:30px;color:var(--paper);background:var(--s${dst.stress})`}><span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:var(--paper);opacity:.85"></span><span id="stap_sel_stress_label">{stress[dst.stress]}</span></span></div>
+            <div style="padding:14px 0;border-top:1px solid var(--rule)"><div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px">Above the safe limit in groundwater samples</div><div id="stap_sel_cont" style="font-size:1.02rem">{contLine(dst)}</div></div>
+            <div style="padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Groundwater pumped, 2025</div><span id="stap_sel_stress" style={`display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.82rem;padding:6px 13px;border-radius:30px;color:oklch(0.20 0.03 255);background:var(--s${dst.stress})`}><span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:oklch(0.20 0.03 255);opacity:.7"></span><span id="stap_sel_stress_label">{stageLine(dst)}</span></span></div>
             <a id="stap_follow" href="#journey" style="display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-family:var(--sans);font-weight:600;font-size:.95rem;color:var(--paper);background:var(--water-deep);padding:12px 20px;border-radius:4px">Follow {dst.name}’s route ↓</a>
             <p id="stap_noroutemsg" hidden style="font-family:var(--mono);font-size:.76rem;color:var(--ink-faint);margin:18px 0 0;line-height:1.55">A full source-to-tap route is charted for the eight lit states. Tap one of those to follow the water the whole way.</p>
           </div>
@@ -234,12 +236,13 @@ const jsonLd = {
                   <li style="display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:1rem"><span aria-hidden="true" style="font-family:var(--mono);color:var(--clay);font-size:.85rem">→</span><span class="stap-loss-pt">{pt}</span></li>
                 ))}
               </ul>
+              <p id="stap_route_src" style="font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--ink-faint);margin:18px 0 0;max-width:60ch">Sources: {dj.sources.map((x, i) => (<>{i ? ' · ' : ''}<a href={x.url} target="_blank" rel="noopener" style="border-bottom:1px solid var(--rule)">{x.title}</a></>))}</p>
             </div>
           </div>
         </div>
 
         <div id="stap_nojourney" hidden style="padding:20px 0 clamp(60px,9vh,110px);max-width:var(--col)">
-          <p style="color:var(--ink-soft);font-size:1.15rem">We’ve charted eight routes in full depth. Pick one to follow the water the whole way — or start from what we already know about <strong id="stap_noroute_name">{dst.name}</strong>’s supply above.</p>
+          <p style="color:var(--ink-soft);font-size:1.15rem">Eight routes are charted in full. Pick one to follow the water the whole way, or read the snapshot of <strong id="stap_noroute_name">{dst.name}</strong> above.</p>
           <div id="stap_chips" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
             {featured.map((ab) => (
               <button class="stap-chip" data-ab={ab} style="font-family:var(--sans);font-weight:500;font-size:.9rem;padding:9px 16px;border:1px solid var(--rule);border-radius:30px;background:var(--paper);color:var(--ink);cursor:pointer">{byAb(ab).name} →</button>
@@ -252,33 +255,33 @@ const jsonLd = {
     <section data-stapdark data-screen-label="Distance" style="background:var(--water-ink);color:var(--paper);padding:clamp(80px,12vh,150px) var(--gut)">
       <div style="max-width:var(--maxw);margin:0 auto">
         <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col)">
-          <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--water-light);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>The payoff</span>
-          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.4rem,5.4vw,4.4rem);margin:.2em 0 .3em;max-width:18ch;color:var(--paper)">For your route, the farthest drop travels about…</h2>
+          <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--water-light);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>Distance</span>
+          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.4rem,5.4vw,4.4rem);margin:.2em 0 .3em;max-width:18ch;color:var(--paper)">For your route, the longest leg runs about…</h2>
         </div>
         <div id="stap_km_wrap">
-          <div style="display:flex;align-items:baseline;gap:.15em;margin:10px 0 6px">
-            <span id="stap_km" style="font-family:var(--serif);font-size:clamp(4.5rem,17vw,13rem);line-height:.82;letter-spacing:-.02em;color:var(--water-light)">{dj.km.toLocaleString('en-IN')}</span>
+          <div id="stap_km_row" hidden={dj.km === null} style="display:flex;align-items:baseline;gap:.15em;margin:10px 0 6px">
+            <span id="stap_km" style="font-family:var(--serif);font-size:clamp(4.5rem,17vw,13rem);line-height:.82;letter-spacing:-.02em;color:var(--water-light)">{(dj.km ?? 0).toLocaleString('en-IN')}</span>
             <span style="font-family:var(--serif);font-size:clamp(2rem,5vw,4rem);color:var(--water-light)">km</span>
           </div>
           <p id="stap_kmnote" style="font-family:var(--mono);font-size:.82rem;color:var(--water-light);max-width:60ch;line-height:1.6;margin:0 0 40px">{dj.kmNote}</p>
           <p style="font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.1;letter-spacing:-.01em;max-width:20ch;margin:0;color:var(--paper)">“<span id="stap_sig">{dj.signature}</span>”</p>
         </div>
-        <p id="stap_km_none" hidden style="font-family:var(--mono);font-size:.85rem;color:var(--water-light);max-width:60ch;line-height:1.65;margin:14px 0 0">…we can’t say yet. <strong id="stap_km_none_name" style="color:var(--paper);font-weight:500">{dst.name}</strong>’s full route isn’t charted — only the eight lit states have one. Pick one of those to see how far its water travels.</p>
+        <p id="stap_km_none" hidden style="font-family:var(--mono);font-size:.85rem;color:var(--water-light);max-width:60ch;line-height:1.65;margin:14px 0 0">…not charted yet for <strong id="stap_km_none_name" style="color:var(--paper);font-weight:500">{dst.name}</strong>. Only the eight lit states have a full route; pick one to see how far its water travels.</p>
       </div>
     </section>
 
     <section id="stap-compare" data-screen-label="Compare" style="padding:clamp(80px,12vh,150px) var(--gut)">
       <div style="max-width:var(--maxw);margin:0 auto">
         <div data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);max-width:var(--col);margin-bottom:clamp(36px,5vh,60px)">
-          <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>All eight, side by side</span>
-          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:18ch">The farthest a drop travels, by state.</h2>
-          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">Distance is only one way a journey gets hard. For Kerala and West Bengal the enemy isn’t kilometres — it’s time and chemistry.</p>
+          <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--ink-faint);display:inline-flex;gap:.7em;align-items:center"><span style="width:26px;height:1px;background:currentColor;opacity:.6"></span>The charted distances</span>
+          <h2 style="font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.0;font-size:clamp(2.6rem,6vw,5rem);margin:.2em 0 .4em;max-width:18ch">The longest leg, by route.</h2>
+          <p style="font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;color:var(--ink)">Distance is only one way a route gets hard. In Kerala the gap is storage and safe wells; in West Bengal it is arsenic underfoot.</p>
         </div>
         <div id="stap_bars" data-reveal-hook style="display:flex;flex-direction:column">
           {compareOrder.map((ab) => {
             const j = journeys[ab];
             const s = byAb(ab);
-            const pct = Math.min(100, Math.max(3, (j.km / compareMax) * 100));
+            const pct = Math.min(100, Math.max(3, ((j.km ?? 0) / compareMax) * 100));
             const isSel = ab === defaultState;
             const star = compareStarred.includes(ab) ? compareStarSuffix : '';
             return (
@@ -298,8 +301,8 @@ const jsonLd = {
             );
           })}
         </div>
-        <p style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:22px;max-width:64ch;line-height:1.6">* Kerala’s rivers reach the sea within ~48 hours — the fight is storage, not distance. West Bengal’s danger is arsenic in shallow groundwater directly underfoot. Tap any bar to switch routes.</p>
-        <p style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:10px;max-width:64ch;line-height:1.6">Bars measure different things — canal length, bulk-transfer distance, or network reach — as noted per state.</p>
+        <p style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:22px;max-width:64ch;line-height:1.6">* West Bengal’s 40&nbsp;km is the treated-water main from Palta into Kolkata; the danger there is arsenic in shallow groundwater, not distance. Delhi, Kerala and Punjab are left off because no single long leg could be sourced. Tap any bar to switch routes.</p>
+        <p style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);margin-top:10px;max-width:64ch;line-height:1.6">Bars measure different legs: canal length in Rajasthan, Gujarat and Chennai, the farthest lake for Mumbai, a city main for Kolkata. Each route’s note says which.</p>
       </div>
     </section>
 
@@ -312,29 +315,27 @@ const jsonLd = {
     <footer data-stapdark data-screen-label="Footer" style="background:var(--ink);color:var(--paper);padding:clamp(70px,10vh,120px) var(--gut) 60px">
       <div style="max-width:var(--maxw);margin:0 auto">
         <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light)">The companion continues</span>
-        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);margin:14px 0 28px;max-width:18ch;line-height:1.0;color:var(--paper)">You’ve walked one route. There are a billion more.</h2>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);margin:14px 0 28px;max-width:18ch;line-height:1.0;color:var(--paper)">You’ve followed one route. Every tap has its own.</h2>
         <a href="#stap-pick" style="display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:1.05rem;color:var(--ink);background:var(--paper);padding:15px 26px;border-radius:4px">Trace another state ↑</a>
         <div class="stap-foot-grid" style="gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid oklch(0.97 0 0 /0.15)">
           <div>
             <h5 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">About this route</h5>
-            <p style="color:oklch(0.85 0.02 240);font-size:.9rem;line-height:1.6;margin:0;max-width:none">A companion to <a href={`${base}water/`} style="color:var(--water-light)"><em>Water on Paper</em></a> — where the first piece asked <em>what’s in your water</em> through the Neer tool, this one traces <em>how it gets to you</em>. Same paper, same ink, one step further down the pipe.</p>
+            <p style="color:oklch(0.85 0.02 240);font-size:.9rem;line-height:1.6;margin:0;max-width:none">A companion to <a href={`${base}water/`} style="color:var(--water-light)"><em>Water on Paper</em></a>. The essay’s Neer map shows what is in each state’s groundwater; this tool follows how water reaches the tap.</p>
             <p style="margin:16px 0 0"><a href={`${base}water/`} style="color:var(--water-light);font-size:.88rem;display:block;margin:0 0 8px">Read the essay: Water on Paper →</a><a href={base} style="color:var(--water-light);font-size:.88rem;display:block">The On Paper series →</a></p>
           </div>
           <div>
-            <h5 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">The eight routes</h5>
-            <a href="#journey" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Chennai · reservoirs & the sea</a>
-            <a href="#journey" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Rajasthan · a 640-km desert canal</a>
-            <a href="#journey" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Delhi · borrowed rivers, leaking grid</a>
-            <a href="#journey" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Gujarat · one dam, a whole state</a>
+            <h5 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">The state data</h5>
+            <p style="color:oklch(0.85 0.02 240);font-size:.88rem;line-height:1.6;margin:0">Tile colour: groundwater pumped as a share of what can be extracted sustainably, by state (<a href={neerSources.stage} target="_blank" rel="noopener" style="color:var(--water-light)">CGWB 2025</a>). Contaminants: parameters above BIS limits in groundwater samples (<a href={neerSources.quality} target="_blank" rel="noopener" style="color:var(--water-light)">CGWB 2024</a>). The main-source line is a description, not a measurement.</p>
+            <p style="color:oklch(0.72 0.02 240);font-size:.8rem;line-height:1.6;margin:12px 0 0">Abbreviations: CAG, Comptroller and Auditor General (India’s national auditor); CGWB, Central Ground Water Board; JJM, Jal Jeevan Mission; RO, reverse osmosis; NFHS, National Family Health Survey; BIS, Bureau of Indian Standards; CMWSSB, Chennai Metro Water; DJB, Delhi Jal Board; KWA, Kerala Water Authority; BMC, Brihanmumbai Municipal Corporation; CWRDM, Centre for Water Resources Development and Management.</p>
           </div>
           <div>
-            <h5 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">Test / report / harvest</h5>
-            <p style="color:oklch(0.85 0.02 240);font-size:.88rem;margin:0 0 8px">State PHED & Jal Jeevan helplines</p>
-            <p style="color:oklch(0.85 0.02 240);font-size:.88rem;margin:0 0 8px">NABL-accredited testing labs</p>
-            <p style="color:oklch(0.85 0.02 240);font-size:.88rem;margin:0 0 8px">Central Ground Water Board atlases</p>
+            <h5 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">Test and report</h5>
+            <a href="https://ejalshakti.gov.in/jjm/citizen_corner/villageinformation.aspx" target="_blank" rel="noopener" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Your village’s last water test: JJM Citizen Corner ↗</a>
+            <a href="https://pgportal.gov.in" target="_blank" rel="noopener" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Report a supply problem: CPGRAMS ↗</a>
+            <a href="https://cgwb.gov.in" target="_blank" rel="noopener" style="color:oklch(0.85 0.02 240);font-size:.88rem;display:block;margin:0 0 8px">Groundwater maps: Central Ground Water Board ↗</a>
           </div>
         </div>
-        <p style="font-family:var(--mono);font-size:.72rem;color:oklch(0.62 0.03 235);margin-top:50px;line-height:1.7;max-width:none">Source to Tap — a companion to Water on Paper. Routes are schematic and figures are indicative, drawn from public reporting and research; distances are approximate and mix bulk-transfer, canal and network lengths. Verify before citing. Built, candidly, with AI.</p>
+        <p style="font-family:var(--mono);font-size:.72rem;color:oklch(0.62 0.03 235);margin-top:50px;line-height:1.7;max-width:none">Source to Tap, a companion to Water on Paper. Each route lists its sources beneath it. Routes are simplified, and the distance figure measures different things in different states (canal length, bulk transfer or network reach), as each note says. Built, candidly, with AI.</p>
       </div>
     </footer>
 
@@ -487,6 +488,7 @@ const jsonLd = {
     hasRoute,
     copy,
   } from '../../data/source-to-tap';
+  import { stageLine, contLine } from '../../data/water';
 
   const reduce = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -591,10 +593,10 @@ const jsonLd = {
     setText('stap_sel_name', st.name);
     setText('stap_sel_region', `${st.region} · ${stress[st.stress]}`);
     setText('stap_sel_source', st.source);
-    setText('stap_sel_cont', st.cont.join(', '));
+    setText('stap_sel_cont', contLine(st));
     const pill = $('stap_sel_stress');
     if (pill) pill.style.background = `var(--s${st.stress})`;
-    setText('stap_sel_stress_label', stress[st.stress]);
+    setText('stap_sel_stress_label', stageLine(st));
     const follow = $('stap_follow');
     if (follow) {
       follow.hidden = !j;
@@ -635,9 +637,23 @@ const jsonLd = {
       });
       const sel = $('stap_select') as HTMLSelectElement | null;
       if (sel && sel.value !== ab) sel.value = ab;
-      animKm(j.km);
+      const kmRow = $('stap_km_row');
+      if (kmRow) kmRow.hidden = j.km === null;
+      if (j.km !== null) animKm(j.km);
       setText('stap_kmnote', j.kmNote);
       setText('stap_sig', j.signature);
+      const src = $('stap_route_src');
+      if (src) {
+        src.textContent = 'Sources: ';
+        j.sources.forEach((x, i) => {
+          if (i) src.append(' · ');
+          const l = document.createElement('a');
+          l.href = x.url; l.target = '_blank'; l.rel = 'noopener';
+          l.style.borderBottom = '1px solid var(--rule)';
+          l.textContent = x.title;
+          src.append(l);
+        });
+      }
     }
     /* APPROVED HARDENING: snapshot-only states never animate "0 km" or show
        empty quotes — the payoff is swapped for an honest fallback line. */
@@ -666,8 +682,8 @@ const jsonLd = {
       const status = $('stap_status');
       if (status) {
         status.textContent = j
-          ? `Now showing ${st.name} — ${st.source}, ${stress[st.stress]}. Farthest drop about ${j.km.toLocaleString('en-IN')} kilometres.`
-          : `Now showing ${st.name} — ${st.source}, ${stress[st.stress]}. Full route not yet charted.`;
+          ? `Now showing ${st.name}: ${st.source}; groundwater pumped ${stageLine(st)}. ${j.km !== null ? `Longest leg about ${j.km.toLocaleString('en-IN')} kilometres.` : ''}`
+          : `Now showing ${st.name}: ${st.source}; groundwater pumped ${stageLine(st)}. Full route not charted.`;
       }
     }
   }

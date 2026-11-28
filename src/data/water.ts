@@ -276,3 +276,10 @@ export const indoreToll: TollRow[] = [
   { slug: "jan27", date: "27 Jan", who: "State, expert panel", linked: 16, reported: 23 },
   { slug: "feb12", date: "By 12 Feb", who: "Court commission", linked: 22, reported: 35 },
 ];
+
+/** Contaminant line for a state (tool panel): the CGWB 2024 list, or an
+ *  honest fallback when the report has no exceedance or no separate data. */
+export function contLine(row: { ab: string; cont: string[] }): string {
+  if (row.cont.length) return row.cont.join(', ');
+  return row.ab === 'LA' ? 'No separate data for Ladakh' : 'None found in CGWB’s 2024 samples';
+}

@@ -1,0 +1,167 @@
+---
+// Your state: one small lookup inside chapter 03, replacing two separate
+// things (the Neer chapter and the Source to Tap page, Dec 2026). The essay
+// argues about what reaches people; this card lets a reader check their own
+// state against the same three measures, with every line sourced:
+//   taps that work      FA 2024, Table 6 (functionalityLine)
+//   groundwater pumped  CGWB 2025 stage of extraction (stageLine)
+//   above safe limits   CGWB quality report 2024 (contLine)
+// For the eight states with a fact-checked route (src/data/source-to-tap.ts,
+// research/water/routes_*.json) a closed <details> follows the water from
+// source to tap, with that route's own sources. Server-renders the default
+// state; the script swaps the card on change.
+import {
+  stateOptions,
+  stateByAb,
+  stageLine,
+  contLine,
+  functionalityLine,
+  neerSources,
+  reportUrls,
+} from '../../data/water';
+import { journeys, hasRoute, stations, type Journey } from '../../data/source-to-tap';
+
+const DEFAULT: string = 'MP';
+const sel = stateByAb(DEFAULT);
+const j: Journey | null = hasRoute(DEFAULT) ? journeys[DEFAULT] : null;
+---
+
+<div id="your-state" class="wop-state wop-rv" data-reveal>
+  <div class="wop-state-head">
+    <label for="wop_state_sel" class="wop-state-label">Your state</label>
+    <select id="wop_state_sel" class="wop-state-sel">
+      {stateOptions.map((o) => <option value={o.ab} selected={o.ab === DEFAULT}>{o.name}</option>)}
+    </select>
+  </div>
+
+  <div aria-live="polite">
+    <h3 id="wop_state_name" class="wop-state-name">{sel.name}</h3>
+    <dl class="wop-state-facts">
+      <div>
+        <dt>Taps that work, 2024</dt>
+        <dd id="wop_state_func">{functionalityLine(sel.ab)}</dd>
+        <dd class="wop-state-src">Lowest of the schedule, quantity and quality scores, in villages reported fully tapped (<a href={reportUrls.fa2024} target="_blank" rel="noopener">FA 2024, Table 6</a>)</dd>
+      </div>
+      <div>
+        <dt>Groundwater pumped, 2025</dt>
+        <dd id="wop_state_stage">{stageLine(sel)}</dd>
+        <dd class="wop-state-src">Share of what can be extracted sustainably each year (<a href={neerSources.stage} target="_blank" rel="noopener">CGWB 2025</a>)</dd>
+      </div>
+      <div>
+        <dt>Above the safe limit in groundwater</dt>
+        <dd id="wop_state_cont">{contLine(sel)}</dd>
+        <dd class="wop-state-src">Monitoring-well samples over BIS limits (<a href={neerSources.quality} target="_blank" rel="noopener">CGWB 2024</a>)</dd>
+      </div>
+    </dl>
+    <p id="wop_state_note" class="wop-state-note">{sel.note}</p>
+
+    <details id="wop_state_route" class="wop-state-route" hidden={!j}>
+      <summary>How the water reaches the tap in <span id="wop_route_ctx">{j?.context}</span></summary>
+      <p id="wop_route_tag" class="wop-route-tag">{j?.tagline}</p>
+      <ol id="wop_route_steps" class="wop-route-steps">
+        {j?.stages.map((s, i) => (
+          <li><span class="wop-route-k">{stations[i]!.label}</span><span><strong>{s.facility}.</strong> {s.detail}</span></li>
+        ))}
+      </ol>
+      <p class="wop-route-k" style="margin-top:14px">Where it leaks: <span id="wop_route_loss_t">{j?.loss.title}</span></p>
+      <ul id="wop_route_loss" class="wop-route-loss">
+        {j?.loss.points.map((p) => <li>{p}</li>)}
+      </ul>
+      <p id="wop_route_src" class="wop-state-src">Sources: {j?.sources.map((x, i) => (<>{i ? ' · ' : ''}<a href={x.url} target="_blank" rel="noopener">{x.title}</a></>))}</p>
+    </details>
+
+    <p class="wop-state-foot"><a href={reportUrls.citizenCorner} target="_blank" rel="noopener">Read your village’s last water test on JJM Citizen Corner ↗</a></p>
+  </div>
+</div>
+
+<style is:global>
+  .wop-state {
+    max-width: var(--col);
+    margin: clamp(28px, 4vh, 44px) 0;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: clamp(18px, 3vw, 28px);
+  }
+  .wop-state-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .wop-state-label { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--water-deep); }
+  .wop-state-sel { font: inherit; font-size: .95rem; padding: 7px 10px; border: 1px solid var(--paper-edge); border-radius: 4px; background: var(--paper); color: var(--ink); max-width: 100%; }
+  .wop-state-name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.05; margin: 16px 0 6px; }
+  .wop-state-facts { margin: 0; }
+  .wop-state-facts > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+  .wop-state-facts dt { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .wop-state-facts dd { margin: 0; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+  .wop-state-src, .wop-state-facts dd.wop-state-src { font-family: var(--mono); font-size: .68rem; line-height: 1.55; color: var(--ink-faint); margin: 4px 0 0; }
+  .wop-state-src a, .wop-state-foot a, .wop-state-route a { border-bottom: 1px solid var(--rule); }
+  .wop-state-note { font-size: .98rem; line-height: 1.55; color: var(--ink-soft); margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .wop-state-route { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .wop-state-route summary { cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: .98rem; color: var(--water-deep); }
+  .wop-route-tag { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 12px 0 8px; }
+  .wop-route-steps { list-style: none; padding: 0; margin: 0; }
+  .wop-route-steps li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+  .wop-route-steps strong { color: var(--ink); font-weight: 600; }
+  .wop-route-k { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+  .wop-route-loss { margin: 6px 0 0; padding-left: 1.1em; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+  .wop-state-foot { margin: 16px 0 0; font-family: var(--sans); font-weight: 600; font-size: .95rem; }
+  @media (max-width: 560px) {
+    .wop-route-steps li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+
+<script>
+  import { stateByAb, stageLine, contLine, functionalityLine } from '../../data/water';
+  import { journeys, hasRoute, stations } from '../../data/source-to-tap';
+
+  const $ = (id: string) => document.getElementById(id);
+  const text = (id: string, t: string) => { const el = $(id); if (el) el.textContent = t; };
+  const link = (url: string, label: string) => {
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
+    return a;
+  };
+
+  function show(ab: string): void {
+    const s = stateByAb(ab);
+    text('wop_state_name', s.name);
+    text('wop_state_func', functionalityLine(s.ab));
+    text('wop_state_stage', stageLine(s));
+    text('wop_state_cont', contLine(s));
+    text('wop_state_note', s.note);
+
+    const box = $('wop_state_route') as HTMLDetailsElement | null;
+    if (!box) return;
+    if (!hasRoute(ab)) { box.hidden = true; return; }
+    const j = journeys[ab];
+    box.hidden = false;
+    text('wop_route_ctx', j.context);
+    text('wop_route_tag', j.tagline);
+    text('wop_route_loss_t', j.loss.title);
+    const steps = $('wop_route_steps');
+    if (steps) {
+      steps.textContent = '';
+      j.stages.forEach((st, i) => {
+        const li = document.createElement('li');
+        const k = document.createElement('span');
+        k.className = 'wop-route-k'; k.textContent = stations[i]!.label;
+        const body = document.createElement('span');
+        const b = document.createElement('strong'); b.textContent = st.facility + '.';
+        body.append(b, ' ' + st.detail);
+        li.append(k, body);
+        steps.append(li);
+      });
+    }
+    const loss = $('wop_route_loss');
+    if (loss) {
+      loss.textContent = '';
+      j.loss.points.forEach((p) => { const li = document.createElement('li'); li.textContent = p; loss.append(li); });
+    }
+    const src = $('wop_route_src');
+    if (src) {
+      src.textContent = 'Sources: ';
+      j.sources.forEach((x, i) => { if (i) src.append(' · '); src.append(link(x.url, x.title)); });
+    }
+  }
+
+  const sel = $('wop_state_sel') as HTMLSelectElement | null;
+  sel?.addEventListener('change', () => show(sel.value));
+</script>

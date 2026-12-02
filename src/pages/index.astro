@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { volumeOne, accentColors } from '../data/volume';
+import { villageTests, reportUrls } from '../data/water';
 
 const base = import.meta.env.BASE_URL;
 // Absolute-from-base href for a file served out of /public.
@@ -38,13 +39,10 @@ const jsonLd = {
 const ruledLines = true;
 const showSignature = true;
 
-// The signature graphic: 100 drops. index 0 = clay (liquid fresh water,
-// mostly underground), indices 1–2 = ice, the rest (97) salt. USGS shares:
-// 97.5 salt, 1.7 ice, 0.8 liquid fresh, rounded to whole drops.
-const drops = Array.from({ length: 100 }, (_, i) => ({
-  i,
-  bg: i === 0 ? 'var(--clay)' : i < 3 ? 'var(--water)' : 'var(--paper-edge)',
-}));
+// The signature graphic (Dec 2026): the essay's own finding, not a scarcity
+// picture. Each test in the government's 2024 survey drops more homes, in
+// villages already reported fully tapped (FA 2024, s.4.7; src/data/water.ts).
+const tests = villageTests;
 
 // Shared grid layout for a Volume I row.
 const rowStyle =
@@ -132,30 +130,31 @@ const pillProgress =
               The paper counts the tap. Nobody counts the water.
             </p>
             <p style="font-size:1rem;line-height:1.6;color:var(--ink-soft);margin:0 0 30px;max-width:52ch">
-              India now reports a tap in more than four rural homes in five. This essay asks what comes out of them: it
-              reads the promise, the government’s own surveys and audits, a death toll in Indore that changed with each
+              India now reports a tap in more than four rural homes in five. I wanted to
+              know what comes out of them. The essay reads the promise, the government’s own surveys and audits, a death toll in Indore that changed with each
               count, and the studies that show which water policies worked. It ends with what you can check this week.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center">
               <a href={liveHref} class="btn-read">Read the essay →</a>
-              <span style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint)"
-                >companion tool · <a href={asset('tools/source-to-tap/')} class="tool-link">Source to Tap →</a></span
-              >
             </div>
           </div>
           {
             showSignature && (
-              <div style="flex:0 1 300px">
-                <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,0.8vw,9px);width:min(340px,74vw)">
-                  {drops.map((d) => (
-                    <i style={`display:block;aspect-ratio:1;border-radius:50%;background:${d.bg}`} />
+              <div style="flex:0 1 340px;min-width:0;width:min(360px,100%)">
+                <p style="font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--water-deep);margin:0 0 14px">Homes passing each test, 2024</p>
+                <ol style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px">
+                  {tests.map((t, i) => (
+                    <li style="display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline;font-size:.86rem;color:var(--ink-soft)">
+                      <span>{t.test}</span>
+                      <span style="font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)">{t.pct.toFixed(1)}%</span>
+                      <span aria-hidden="true" style="grid-column:1 / -1;display:block;height:8px;background:var(--paper-edge);border-radius:2px;overflow:hidden">
+                        <span style={`display:block;height:100%;width:${t.pct}%;background:${i === tests.length - 1 ? 'var(--clay)' : 'var(--water)'}`}></span>
+                      </span>
+                    </li>
                   ))}
-                </div>
-                <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin:18px 0 0;max-width:34ch;line-height:1.6">
-                  {/* numerals use the deep accents (handoff used --water/--clay) for AA contrast at .72rem */}
-                  The world’s water as 100 drops. About 97 are salt and{' '}
-                  <span style="color:var(--water-deep)">2</span> are ice. The{' '}
-                  <span style="color:var(--clay-deep)">last one</span>, mostly underground, is the water everyone drinks.
+                </ol>
+                <p style="font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin:16px 0 0;max-width:40ch;line-height:1.6">
+                  In villages already reported fully tapped, each test the government’s own survey runs drops more homes (<a href={reportUrls.fa2024} target="_blank" rel="noopener" class="tool-link">FA 2024</a>). The essay starts from that gap.
                 </p>
               </div>
             )
@@ -237,7 +236,7 @@ const pillProgress =
           <div>
             <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">Read now</h3>
             <a href={liveHref} class="footer-link" style="margin:0 0 9px">Water on Paper — the essay →</a>
-            <a href={asset('tools/source-to-tap/')} class="footer-link">Source to Tap — the companion →</a>
+            <a href={asset('water/#your-state')} class="footer-link">Your state: taps, groundwater and routes →</a>
           </div>
           <div>
             <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">The method</h3>

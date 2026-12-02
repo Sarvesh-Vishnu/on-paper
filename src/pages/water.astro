@@ -9,8 +9,7 @@ import Ch03Reality from '../components/water/Ch03Reality.astro';
 import Ch04Bad from '../components/water/Ch04Bad.astro';
 import Ch05Good from '../components/water/Ch05Good.astro';
 import Ch06HowWeKnow from '../components/water/Ch06HowWeKnow.astro';
-import Ch07Neer from '../components/water/Ch07Neer.astro';
-import Ch08Act from '../components/water/Ch08Act.astro';
+import Ch07Act from '../components/water/Ch07Act.astro';
 import EndMatter from '../components/water/EndMatter.astro';
 import EssayFooter from '../components/water/EssayFooter.astro';
 
@@ -18,8 +17,9 @@ const base = import.meta.env.BASE_URL;
 const canonical = Astro.site ? new URL(`${base}water/`, Astro.site).href : `${base}water/`;
 
 // Nov 2026 revision: the chapters follow the revised draft's sections in
-// order, with Neer (the tool) placed before the levers. A short 1,000-drops
-// opener (#opening) precedes chapter 01; the Ledger and Sources close it.
+// order. Dec 2026: the thousand-drops opener became three figures on what
+// reaches (#opening); Neer and the Source to Tap page were folded into one
+// state lookup inside chapter 03 (#your-state).
 const chapters = [
   { id: 'ch01', n: '01', title: 'The Smell in the Tap' },
   { id: 'ch02', n: '02', title: 'On Paper' },
@@ -27,8 +27,7 @@ const chapters = [
   { id: 'ch04', n: '04', title: 'The Bad' },
   { id: 'ch05', n: '05', title: 'The Good' },
   { id: 'ch06', n: '06', title: 'How We Know' },
-  { id: 'ch07', n: '07', title: 'Neer — the tool' },
-  { id: 'ch08', n: '08', title: 'What We Can Do' },
+  { id: 'ch07', n: '07', title: 'What We Can Do' },
   { id: 'ledger', n: '—', title: 'The Ledger and sources' },
 ];
 
@@ -41,7 +40,7 @@ const jsonLd = {
   headline: 'Water on Paper',
   url: canonical,
   description,
-  dateModified: '2026-11-28',
+  dateModified: '2026-12-02',
   inLanguage: 'en',
   image: Astro.site ? new URL(`${base}og/water.png`, Astro.site).href : `${base}og/water.png`,
   isPartOf: {
@@ -113,8 +112,7 @@ const jsonLd = {
     <Ch04Bad />
     <Ch05Good />
     <Ch06HowWeKnow />
-    <Ch07Neer />
-    <Ch08Act />
+    <Ch07Act />
     <EndMatter />
     <EssayFooter />
   </main>

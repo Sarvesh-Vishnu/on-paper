@@ -3,7 +3,7 @@
 //   node scripts/generate-og.mjs
 //
 // Renders an SVG (drawn from the token palette: paper bg, ruled lines, the
-// 100-drop signature, the italic-serif wordmark) at 2x and downsamples for
+// 2024 survey funnel, the italic-serif wordmark) at 2x and downsamples for
 // crisp text. Georgia stands in for Instrument Serif — it is the design's own
 // serif fallback — so generation needs no font download and stays offline.
 // Uses the `sharp` that ships with Astro; the PNGs are committed to public/og/
@@ -27,18 +27,26 @@ const W = 1200;
 const H = 630;
 const SCALE = 2; // render 2x, downsample for anti-aliased text
 
-/** The 100-drop signature: index 0 clay, 1-3 water, rest paper-edge. */
-function dropGrid(x, y, cell, gap) {
-  const dots = [];
-  for (let i = 0; i < 100; i++) {
-    const col = i % 10;
-    const row = Math.floor(i / 10);
-    const fill = i === 0 ? C.clay : i < 3 ? C.water : C.paperEdge;
-    const cx = x + col * (cell + gap) + cell / 2;
-    const cy = y + row * (cell + gap) + cell / 2;
-    dots.push(`<circle cx="${cx}" cy="${cy}" r="${cell / 2}" fill="${fill}"/>`);
-  }
-  return dots.join('\n    ');
+/** The signature (Dec 2026): the 2024 survey funnel from the essay, each
+ *  test dropping more homes (FA 2024, s.4.7). Replaced the 100-drop grid. */
+const TESTS = [
+  ['Tap present', 98.1],
+  ['Water in the last 7 days', 86.5],
+  ['Water on schedule', 83.6],
+  ['At least 55 litres a day', 80.2],
+  ['Passed microbial and pH tests', 76.0],
+];
+function funnel(x, y, w) {
+  const out = [];
+  TESTS.forEach(([label, pct], i) => {
+    const yy = y + i * 64;
+    const last = i === TESTS.length - 1;
+    out.push(`<text x="${x}" y="${yy}" font-family="Helvetica Neue, Helvetica, Arial" font-size="19" fill="${C.inkSoft}">${label}</text>`);
+    out.push(`<text x="${x + w}" y="${yy}" text-anchor="end" font-family="Menlo, monospace" font-size="19" fill="${C.ink}">${pct.toFixed(1)}%</text>`);
+    out.push(`<rect x="${x}" y="${yy + 12}" width="${w}" height="12" rx="2" fill="${C.paperEdge}"/>`);
+    out.push(`<rect x="${x}" y="${yy + 12}" width="${(w * pct) / 100}" height="12" rx="2" fill="${last ? C.clay : C.water}"/>`);
+  });
+  return out.join('\n    ');
 }
 
 /** Five faint ruled lines, echoing the masthead. */
@@ -74,7 +82,7 @@ function svg(v) {
     <text x="72" y="200" font-family="Helvetica Neue, Helvetica, Arial" font-size="21" letter-spacing="5" fill="${C.waterDeep}">${v.eyebrow}</text>
     <text x="66" y="380" font-family="Georgia" font-size="${v.titleSize}" letter-spacing="-2" xml:space="preserve">${titleSpans}</text>
     ${subLines}
-    ${dropGrid(800, 160, 26, 10)}
+    ${funnel(790, 190, 340)}
   </svg>`;
 }
 
@@ -97,16 +105,6 @@ const VARIANTS = {
     ],
     titleSize: 96,
     sub: ['The paper counts the tap.', 'Nobody counts the water.'],
-  },
-  'source-to-tap.png': {
-    eyebrow: 'COMPANION TOOL · WATER ON PAPER',
-    title: [
-      { t: 'Source' },
-      { t: ' to ', italic: true, color: C.waterDeep },
-      { t: 'Tap' },
-    ],
-    titleSize: 96,
-    sub: ['The water in your glass didn’t come from nowhere.', 'Trace its route, state by state.'],
   },
 };
 

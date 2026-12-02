@@ -7,13 +7,12 @@
 //
 // Approved internal-link wiring (per the porting brief): the
 // "On Paper · the series" kicker links to the hub (import.meta.env.BASE_URL)
-// and "Neer · नीर" links to the companion tool page
-// (`${base}tools/source-to-tap/`) — inline styles and copy unchanged, so the
+// (Dec 2026: the Neer/Source to Tap link was removed when both folded into
+// the #your-state lookup) — inline styles and copy unchanged, so the
 // rendering is identical to the prototype's static span/strong.
 // Lines 598–601 of the range (</main>, {{ citeTip }}) are page-shell owned
 // (water.astro renders <main>; the shared engine builds #wop_cite_tip).
 const base = import.meta.env.BASE_URL;
-const toolHref = `${base}tools/source-to-tap/`;
 ---
 
 <footer data-screen-label="Footer" data-wopdark style="background:var(--water-ink);color:oklch(0.88 0.02 240);padding:clamp(72px,10vh,120px) var(--gut) clamp(40px,6vh,64px)">
@@ -24,16 +23,15 @@ const toolHref = `${base}tools/source-to-tap/`;
       <div>
         <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 12px">About this essay</h3>
         <p style="font-size:.94rem;line-height:1.6;color:oklch(0.84 0.02 240);margin:0">India’s water paper counts the tap it fits and the village that signs for it. It does not measure the water that comes out.</p>
-        <p style="font-size:.94rem;line-height:1.6;color:oklch(0.84 0.02 240);margin:12px 0 0">Companion: <a href={toolHref} class="wop-flink"><strong style="color:var(--paper)">Source to Tap</strong></a>, which traces how water reaches your state.</p>
-      </div>
+              </div>
       <div>
         <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 12px">Jump to</h3>
         <div style="display:flex;flex-direction:column;gap:8px">
           <a href="#ch01" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">The Smell in the Tap</a>
           <a href="#ch03" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">In Reality</a>
           <a href="#ch06" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">How We Know</a>
-          <a href="#ch07" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">Neer — know your water</a>
-          <a href="#ch08" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">What We Can Do</a>
+          <a href="#your-state" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">Your state</a>
+          <a href="#ch07" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">What We Can Do</a>
           <a href="#ledger" class="wop-flink" style="color:oklch(0.86 0.02 240);font-size:.95rem">The Ledger and sources</a>
         </div>
       </div>
@@ -48,7 +46,7 @@ const toolHref = `${base}tools/source-to-tap/`;
       </div>
     </div>
 
-    <p style="font-family:var(--mono);font-size:.7rem;line-height:1.6;color:oklch(0.62 0.02 240);margin:36px 0 0;max-width:90ch;border-top:1px solid oklch(1 0 0 /0.14);padding-top:28px">Water on Paper — essay one of the On Paper series, revised November 2026. Every figure links to its source, and the Ledger lists each one with the design behind it. The Neer state map is a schematic, not survey-accurate.</p>
+    <p style="font-family:var(--mono);font-size:.7rem;line-height:1.6;color:oklch(0.62 0.02 240);margin:36px 0 0;max-width:90ch;border-top:1px solid oklch(1 0 0 /0.14);padding-top:28px">Water on Paper — essay one of the On Paper series, revised November 2026. Every figure links to its source, and the Ledger lists each one with the design behind it. The state lookup in chapter 03 draws on the same sources, listed in the Ledger.</p>
   </div>
 </footer>
 

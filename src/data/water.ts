@@ -131,22 +131,7 @@ export function stageLine(row: { stage: number; stress: number }): string {
   return `${pct}% · ${stressLabel(row.stress)}`;
 }
 
-/* ------------------------------------------------------------ earth grid -- */
-// buildEarth()/fillEarth() constants, for whichever section owns #wop_earth:
-// 1000 dots total; on reveal (after a 420 ms delay) the LAST 25 dots are
-// painted from the end backwards — 1 clay (scale 1.35, accessible surface
-// freshwater), then 7 --water (scale 1.08, fresh groundwater), then 17
-// --water-light (locked in ice); the other ~975 stay var(--paper-edge)
-// (saltwater). Dot transition delay is randomised 0–0.6 s.
-export const earthGrid = {
-  total: 1000,
-  delayMs: 420,
-  fills: [
-    { count: 1, bg: "var(--clay)", scale: 1.35 },
-    { count: 7, bg: "var(--water)", scale: 1.08 },
-    { count: 17, bg: "var(--water-light)", scale: 1.0 },
-  ],
-} as const;
+
 
 /* ================================================================== *
  * Nov 2026 revision: figure data

@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/essay.css';
+import Hero from '../components/air/Hero.astro';
+import Opening from '../components/air/Opening.astro';
+import Ch01Case from '../components/air/Ch01Case.astro';
+import Ch02Promise from '../components/air/Ch02Promise.astro';
+import Ch03Gap from '../components/air/Ch03Gap.astro';
+import Ch04Causes from '../components/air/Ch04Causes.astro';
+import Ch05Lessons from '../components/air/Ch05Lessons.astro';
+import Ch06Evidence from '../components/air/Ch06Evidence.astro';
+import Ch07Change from '../components/air/Ch07Change.astro';
+import EndMatter from '../components/air/EndMatter.astro';
+import EssayFooter from '../components/air/EssayFooter.astro';
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site ? new URL(`${base}air/`, Astro.site).href : `${base}air/`;
+
+// Air on Paper (Dec 2026), built in the policy-brief frame Water set:
+// key messages, chapters by job, recommendations by actor, methods, citation.
+const chapters = [
+  { id: 'opening', n: '—', title: 'At a glance and key messages' },
+  { id: 'ch01', n: '01', title: 'The case: After the Satellite' },
+  { id: 'ch02', n: '02', title: 'What the Paper Promises' },
+  { id: 'ch03', n: '03', title: 'What Reaches the Lungs' },
+  { id: 'ch04', n: '04', title: 'Why the Paper Falls Short' },
+  { id: 'ch05', n: '05', title: 'When the Paper Has Worked' },
+  { id: 'ch06', n: '06', title: 'How Strong the Evidence Is' },
+  { id: 'ch07', n: '07', title: 'What Should Change' },
+  { id: 'methods', n: '—', title: 'How I made this' },
+  { id: 'trail', n: '—', title: 'The Paper Trail' },
+  { id: 'ledger', n: '—', title: 'The Ledger and sources' },
+];
+
+const description =
+  'India’s clean-air paper counts dust in 130 cities, while the smoke that kills settles over a plain no city owns.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Air on Paper',
+  author: { '@type': 'Person', name: 'Sarvesh Vishnu' },
+  url: canonical,
+  description,
+  dateModified: '2026-12-18',
+  inLanguage: 'en',
+  image: Astro.site ? new URL(`${base}og/air.png`, Astro.site).href : `${base}og/air.png`,
+  isPartOf: {
+    '@type': 'CreativeWorkSeries',
+    name: 'On Paper',
+    url: Astro.site ? new URL(base, Astro.site).href : base,
+  },
+};
+---
+
+<Base
+  title="Air on Paper — essay two of the On Paper series"
+  description={description}
+  ogImage="og/air.png"
+  ogImageAlt="Air on Paper — essay two of the On Paper series."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+  <div id="wop_prog" style="position:fixed;top:0;left:0;height:2px;background:var(--water);z-index:60;width:0"></div>
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gut);pointer-events:none">
+    <a
+      id="wop_brand"
+      href="#wop-top"
+      style="pointer-events:auto;display:flex;align-items:baseline;gap:.55em;font-family:var(--serif);font-size:1.5rem;letter-spacing:-.01em;color:var(--ink);line-height:1"
+    >
+      <span>Air<span style="font-style:italic"> on </span>Paper</span>
+      <span style="font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);align-self:center">the essay</span>
+    </a>
+    <button
+      id="wop_menu"
+      aria-expanded="false"
+      aria-controls="wop_drawer"
+      style="pointer-events:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 14px;border-radius:2px;cursor:pointer"
+    >Chapters</button>
+  </header>
+
+  <div id="wop_drawer" inert>
+    <div id="wop_scrim" style="position:absolute;inset:0;background:oklch(0.2 0.02 250 / 0.4)"></div>
+    <nav
+      id="wop_drawer_nav"
+      aria-label="Chapters"
+      style="position:absolute;top:0;right:0;bottom:0;width:min(360px,86vw);background:var(--paper);box-shadow:-30px 0 80px oklch(0.2 0.02 250 /0.18);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:2px;overflow-y:auto"
+    >
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <span style="font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)">Contents</span>
+        <button id="wop_drawer_close" aria-label="Close chapters" style="border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--ink-faint);cursor:pointer">&times;</button>
+      </div>
+      {
+        chapters.map((c, i) => (
+          <a
+            href={`#${c.id}`}
+            style={`display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule);${i === chapters.length - 1 ? 'border-bottom:1px solid var(--rule);' : ''}color:var(--ink)`}
+          >
+            <span style="font-family:var(--mono);font-size:.72rem;color:var(--water-deep)">{c.n}</span>
+            <span style="font-family:var(--serif);font-size:1.25rem">{c.title}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <main id="wop-top" style="position:relative;z-index:1">
+    <Hero />
+    <Opening />
+    <Ch01Case />
+    <Ch02Promise />
+    <Ch03Gap />
+    <Ch04Causes />
+    <Ch05Lessons />
+    <Ch06Evidence />
+    <Ch07Change />
+    <EndMatter />
+    <EssayFooter />
+  </main>
+</Base>
+
+<script>
+  import { initEssayEngine } from '../scripts/essay-engine';
+  initEssayEngine();
+</script>
+
+<style is:global>
+  /* Air's accent (Dec 2026): haze ochre over charcoal, as the draft's site
+     notes proposed; clay stays the alarm colour. The essay engine and charts
+     read the --water* tokens, so Air re-points them on this page only. */
+  :root {
+    --water: oklch(0.62 0.12 70);
+    --water-deep: oklch(0.43 0.085 62);
+    --water-ink: oklch(0.24 0.012 60);
+    --water-light: oklch(0.84 0.09 80);
+  }
+  /* Air's case chapter is charcoal, not Water's clay. */
+  .wop-ch--dark { background: var(--water-ink); }
+</style>

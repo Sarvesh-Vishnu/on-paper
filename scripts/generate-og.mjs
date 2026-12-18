@@ -36,15 +36,15 @@ const TESTS = [
   ['At least 55 litres a day', 80.2],
   ['Passed microbial and pH tests', 76.0],
 ];
-function funnel(x, y, w) {
+function funnel(x, y, w, rows = TESTS, fmt = (v) => `${v.toFixed(1)}%`, max = 100, bar = C.water) {
   const out = [];
-  TESTS.forEach(([label, pct], i) => {
+  rows.forEach(([label, pct], i) => {
     const yy = y + i * 64;
-    const last = i === TESTS.length - 1;
+    const last = i === rows.length - 1;
     out.push(`<text x="${x}" y="${yy}" font-family="Helvetica Neue, Helvetica, Arial" font-size="19" fill="${C.inkSoft}">${label}</text>`);
-    out.push(`<text x="${x + w}" y="${yy}" text-anchor="end" font-family="Menlo, monospace" font-size="19" fill="${C.ink}">${pct.toFixed(1)}%</text>`);
+    out.push(`<text x="${x + w}" y="${yy}" text-anchor="end" font-family="Menlo, monospace" font-size="19" fill="${C.ink}">${fmt(pct)}</text>`);
     out.push(`<rect x="${x}" y="${yy + 12}" width="${w}" height="12" rx="2" fill="${C.paperEdge}"/>`);
-    out.push(`<rect x="${x}" y="${yy + 12}" width="${(w * pct) / 100}" height="12" rx="2" fill="${last ? C.clay : C.water}"/>`);
+    out.push(`<rect x="${x}" y="${yy + 12}" width="${(w * pct) / max}" height="12" rx="2" fill="${last ? C.clay : bar}"/>`);
   });
   return out.join('\n    ');
 }
@@ -79,10 +79,10 @@ function svg(v) {
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
     <rect width="${W}" height="${H}" fill="${C.paper}"/>
     ${ruledLines()}
-    <text x="72" y="200" font-family="Helvetica Neue, Helvetica, Arial" font-size="21" letter-spacing="5" fill="${C.waterDeep}">${v.eyebrow}</text>
+    <text x="72" y="200" font-family="Helvetica Neue, Helvetica, Arial" font-size="21" letter-spacing="5" fill="${v.deep ?? C.waterDeep}">${v.eyebrow}</text>
     <text x="66" y="380" font-family="Georgia" font-size="${v.titleSize}" letter-spacing="-2" xml:space="preserve">${titleSpans}</text>
     ${subLines}
-    ${funnel(790, 190, 340)}
+    ${v.bars ? funnel(790, 150, 340, v.bars, (n) => n.toLocaleString('en-IN'), v.barsMax, v.bar) : funnel(790, 190, 340)}
   </svg>`;
 }
 
@@ -95,6 +95,22 @@ const VARIANTS = {
     ],
     titleSize: 150,
     sub: ['The distance between what the paper says', 'and what actually reaches you.'],
+  },
+  'air.png': {
+    eyebrow: 'ON PAPER · ESSAY TWO OF THE SERIES',
+    title: [
+      { t: 'Air' },
+      { t: ' on ', italic: true, color: '#7a5a22' },
+      { t: 'Paper' },
+    ],
+    titleSize: 96,
+    sub: ['The paper counts the fires the satellite sees.', 'The air keeps the rest.'],
+    // Punjab's counted farm fires by season (MoEFCC via PIB; Lok Sabha via AIR).
+    bars: [['2020 season', 83002], ['2021 season', 71304], ['2022 season', 49922], ['2023 season', 36663], ['2024 season', 10909], ['2025 season', 5114]],
+    barsMax: 90000,
+    // Air's ochre accent (matches --water-deep / --water on /air/).
+    deep: '#7a5a22',
+    bar: '#b8862f',
   },
   'water.png': {
     eyebrow: 'ON PAPER · ESSAY ONE OF THE SERIES',

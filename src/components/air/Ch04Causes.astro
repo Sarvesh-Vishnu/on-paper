@@ -1,0 +1,56 @@
+---
+// 04 · The causes. Prose word for word from the Air draft ("The Bad"), with
+// its two charts redrawn as static SVG. The sulphur-deadline chart lives as
+// the Paper Trail table in the end matter.
+import Figure from '../water/charts/Figure.astro';
+import HBars from '../water/charts/HBars.astro';
+import { spending, spendingOther, cityCount } from '../../data/air';
+const spendRows = [...spending.map((r) => ({ key: r.key, label: r.label, value: r.pct, valueText: r.pct.toFixed(1) + '%', highlight: r.key === 'dust' })), { key: 'other', label: 'Other, not broken down', value: spendingOther, valueText: spendingOther.toFixed(1) + '%' }];
+const cityRows = cityCount.map((r) => ({ key: r.key, label: r.stage, value: r.n, valueText: r.key === 'all' ? String(r.n) : `${r.n} · ${Math.round((r.n / 130) * 100)}%`, highlight: r.key === 'meets' }));
+---
+
+<section id="ch04" class="wop-ch" data-screen-label="04 Why the Paper Falls Short" aria-labelledby="ch04-h">
+  <div class="wop-wrap">
+    <header class="wop-head wop-rv" data-reveal>
+      <span class="wop-eyebrow">04 · The causes</span>
+      <h2 id="ch04-h" class="wop-h2">Why the Paper Falls Short</h2>
+    </header>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>So the standard is lenient, and still unmet across a plain that no city owns. The programme meant to close that gap went another way: first it changed what it asks for, then it was obeyed. Its 2019 goal named both PM2.5 and PM10. By 2024 the government told Parliament the target “has been revised to achieve up to a 40% reduction in PM10 levels or to meet national standards (60 µg/m³) by 2025-26” (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2043004" target="_blank" rel="noopener">PIB, 2024</a>). PM10 takes in the coarser particles as well as the fine ones, and much of its weight is dust.</p>
+      <p class="wop-rv" data-reveal>The government’s own source studies found road and construction dust made up “almost 40-50%” of PM10 in most programme cities. “Accordingly,” it told Parliament, “cities have prioritized road improvement works” (<a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2147803&amp;reg=3&amp;lang=1" target="_blank" rel="noopener">PIB, 2025</a>).</p>
+    </div>
+    <Figure
+      id="fig-spend"
+      title="Two-thirds of the clean-air money went to road dust; industry got under 1%"
+      sub="Share of National Clean Air Programme funds used, by category, 2019-20 to 18 February 2026"
+      note="Road dust is mostly PM10, the particle cities are scored on. Deaths track the finer PM2.5, which comes mostly from combustion and from gases that turn into particles."
+      source="CSE analysis of the PRANA portal, as of 18 February 2026, via Down To Earth · 4 categories"
+      table={{ caption: 'Two-thirds of the clean-air money went to road dust; industry got under 1%', head: ["Category", "Share of funds used"], rows: [...spending.map((r) => [r.label, r.pct.toFixed(1) + '%']), ['Other, not broken down', spendingOther.toFixed(1) + '%']] }}
+    >
+      <HBars cls="v-wide" rows={spendRows} max={70} width={720} mode="side" labelW={210} font={13.5} barH={20} gap={12} ref={undefined} ariaLabel="Two-thirds of the clean-air money went to road dust" />
+      <HBars cls="v-narrow" rows={spendRows} max={70} width={340} mode="stack" valueW={58} font={12.5} barH={14} gap={12} ref={undefined} ariaLabel="Two-thirds of the clean-air money went to road dust" />
+    </Figure>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The money followed the metric.</p>
+      <p class="wop-rv" data-reveal>The results followed too. By the government’s own count, most of the 130 programme cities now have less PM10 than in 2017-18, and 14 meet the limit (<a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2291891&amp;reg=3&amp;lang=1" target="_blank" rel="noopener">PIB, 2026</a>; <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307388" target="_blank" rel="noopener">PIB</a>).</p>
+    </div>
+    <Figure
+      id="fig-cities"
+      title="By the government’s own count, 108 of 130 cities improved; 14 are within the limit"
+      sub="Annual PM10 in 2025-26 against 2017-18, as reported to Parliament. Shares are of all 130 cities."
+      note="City targets were cuts of up to 40%, or meeting the PM10 limit of 60 µg/m³. Cities within the limit are counted separately and need not be among those that cut PM10 by more than 40%."
+      source="Rajya Sabha reply via PIB, 2026; PIB backgrounder, 7 September 2026 · the count does not say how many cities had valid monitoring data"
+      table={{ caption: 'By the government’s own count, 108 of 130 cities improved; 14 are within the limit', head: ["Count", "Cities"], rows: cityCount.map((r) => [r.stage, String(r.n)]) }}
+    >
+      <HBars cls="v-wide" rows={cityRows} max={130} width={720} mode="side" labelW={250} font={13.5} barH={20} gap={12} ref={undefined} ariaLabel="108 of 130 programme cities improved; 14 are within the PM10 limit" />
+      <HBars cls="v-narrow" rows={cityRows} max={130} width={340} mode="stack" valueW={58} font={12.5} barH={14} gap={12} ref={undefined} ariaLabel="108 of 130 programme cities improved; 14 are within the PM10 limit" />
+    </Figure>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The cities did what they were scored on.</p>
+      <p class="wop-rv" data-reveal>The list itself is narrow. Of the Indian towns whose PM2.5, by satellite estimate, broke the national standard in each year studied since 2019, about 4 per cent are in the programme (<a href="https://energyandcleanair.org/wp/wp-content/uploads/2026/01/CREA_Tracing-the-Hazy-Air-2026_-Progress-Report-on-National-Clean-Air-Programme-NCAP.pdf" target="_blank" rel="noopener">CREA, 2026</a>). A town that is not on the list cannot miss its target.</p>
+      <p class="wop-rv" data-reveal>Nor can a city plan lift a lid over a plain. The World Bank’s model says Delhi could take every feasible step by 2030 and still miss WHO’s weakest target, because what blows in from outside, with what nature adds, already breaks it (<a href="https://pure.iiasa.ac.at/id/eprint/18651/1/P1682370b4ac4a0270ac2702e1cfb704198.pdf" target="_blank" rel="noopener">World Bank report</a>). The commission India set up in 2021 to manage air across state lines stops at Delhi’s region and the adjoining parts of four states (<a href="https://prsindia.org/files/bills_acts/acts_parliament/2021/The%20Commission%20for%20Air%20Quality%20Management%20in%20National%20Capital%20Region%20and%20Adjoining%20Areas%20Act,%202021.pdf" target="_blank" rel="noopener">CAQM Act</a>).</p>
+      <p class="wop-rv" data-reveal>The same failure, in small, sits far from the plain. On the central board’s own monitors, Byrnihat, on the border of Meghalaya and Assam, was India’s most polluted city in 2025 (<a href="https://energyandcleanair.org/wp/wp-content/uploads/2026/01/CREA_Tracing-the-Hazy-Air-2026_-Progress-Report-on-National-Clean-Air-Programme-NCAP.pdf" target="_blank" rel="noopener">CREA, 2026</a>). It is Meghalaya’s only city on the programme’s list (<a href="https://cpcb.nic.in/uploads/Non-Attainment_Cities.pdf" target="_blank" rel="noopener">CPCB</a>), so the plan for its air is Meghalaya’s to keep, while Meghalaya’s board blames the industrial belt across the line in Assam (<a href="https://www.sentinelassam.com/amp/story/topheadlines/pollution-in-byrnihat-mspcb-blames-it-on-assam-industries" target="_blank" rel="noopener">The Sentinel</a>). Two states, one air.</p>
+      <p class="wop-rv" data-reveal>I am inside this story too. This essay was researched with the help of an AI model, the kind of machine India now plans to power at scale, “primarily served by renewable energy capacity”, the power ministry says (<a href="https://www.powermin.gov.in/static/uploads/2026/07/f59419a881df9acc24bed8753f6d9fda.pdf" target="_blank" rel="noopener">Ministry of Power</a>), on a grid that still makes most of its electricity from coal (<a href="https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions/" target="_blank" rel="noopener">Ember</a>). That, too, is a promise on paper, and the coal plants show what can happen to one. They were first told to cut their sulphur in 2015, and the deadline moved four times. Then, in 2025, the rule was redrawn around the cities: plants more than ten kilometres from any big city or badly polluted area no longer have to meet it (<a href="https://www.greentribunal.gov.in/sites/default/files/news_updates/Reply%20on%20behalf%20of%20CPCB%20in%20OA%20No%20588%20of%202025%20Sanjay%20Sharan%20Vs.%20MoEFCC%20and%20Ors.pdf" target="_blank" rel="noopener">gazette, in CPCB’s reply to the NGT</a>), because, the government told Parliament, the sulphur from such chimneys is “insignificant beyond 10 km” (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2152127" target="_blank" rel="noopener">Lok Sabha, 2025</a>). By the count of CREA, an independent research group, those plants are 78 per cent of India’s coal units (<a href="https://energyandcleanair.org/wp/wp-content/uploads/2026/07/CREA_Exempted-but-emitting_-The-largest-SO2-sources-around-Delhi-NCR-continue-operating-without-control-technology.pdf" target="_blank" rel="noopener">CREA, 2026</a>). Their sulphur still rides the same wind across the room (<a href="https://energyandcleanair.org/wp/wp-content/uploads/2026/07/CREA_PR_FGD-exempt-coal-power-plants-emit-81-of-power-sector-generated-SO2-within-300-km-of-Delhi-NCR.pdf" target="_blank" rel="noopener">CREA, 2026</a>).</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+// Opening · at a glance and key messages (policy-brief frame, Dec 2026).
+// Three figures from what the paper counts to what it doesn't, then key
+// messages summarising chapters 03–07. No figure here is new: each is in
+// the essay and the Ledger.
+---
+
+<section id="opening" data-screen-label="Opening" style="padding:clamp(64px,10vh,120px) var(--gut)">
+  <div style="max-width:var(--maxw);margin:0 auto">
+    <p class="wop-open-k wop-rv" data-reveal>At a glance · what the paper counts, and what it doesn’t</p>
+    <ol class="wop-open wop-rv" data-reveal>
+      <li>
+        <span class="wop-open-n">94%</span>
+        <span class="wop-open-t">fewer farm fires counted in Punjab in 2025 than in 2020, by the official satellite count (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197201&reg=3&lang=1" target="_blank" rel="noopener">PIB</a>).</span>
+      </li>
+      <li>
+        <span class="wop-open-n">5 pm</span>
+        <span class="wop-open-t">is now the peak hour of burning, after the afternoon satellite has passed; in 2020 it was about 1:30 (<a href="https://www.tribuneindia.com/news/india/reduced-farm-fire-claims-misleading-farmers-evading-satellites-isro-study/amp" target="_blank" rel="noopener">ISRO study, via The Tribune</a>).</span>
+      </li>
+      <li>
+        <span class="wop-open-n">14 of 130</span>
+        <span class="wop-open-t">programme cities meet the PM10 limit the programme was rewritten around, by the government’s own count (<a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2291891&reg=3&lang=1" target="_blank" rel="noopener">PIB, 2026</a>).</span>
+      </li>
+    </ol>
+    <p class="wop-open-p wop-rv" data-reveal>I wrote this essay about what the count sees, and what the air keeps.</p>
+
+    <div class="wop-km wop-rv" data-reveal>
+      <h2 class="wop-km-h">Key messages</h2>
+      <ol class="wop-km-list">
+        <li><strong>India’s line for clean air is set low, and still isn’t met.</strong> The legal limit for PM2.5 is eight times WHO’s guideline, and nearly half of Indians breathe air worse than even that. <a href="#ch03">Chapter 03</a></li>
+        <li><strong>The clean-air programme was rewritten around dust, then obeyed.</strong> Its target moved to PM10; two-thirds of its money went to road dust, and 14 of its 130 cities now meet the PM10 limit. <a href="#ch04">Chapter 04</a></li>
+        <li><strong>The list is too narrow and the plain too big for any one city.</strong> About 4% of chronically polluted towns are on the programme, and no city plan can lift the winter lid over the northern plain. <a href="#ch04">Chapter 04</a></li>
+        <li><strong>A rule for coal plants moved four times, then was lifted for most of them.</strong> The sulphur limit set in 2015 no longer applies to plants far from big cities, while their smoke rides the same wind. <a href="#ch04">Chapter 04</a></li>
+        <li><strong>Where the count sat on the harm or its source, the promise was kept.</strong> Delhi’s buses moved to gas, and BS-VI cars emit 81% less nitrogen oxide on Delhi’s roads than the cars before them. <a href="#ch05">Chapter 05</a></li>
+        <li><strong>The programme with the budget is the least tested.</strong> Trials in Surat’s factories and Punjab’s fields show that paying for or checking a specific act works; the one check of the clean-air programme on PM2.5 finds no effect in its first two years. <a href="#ch06">Chapter 06</a></li>
+        <li><strong>There’s a way to count what matters.</strong> Score cities on PM2.5, govern the airshed across state lines, fit the scrubbers, pay for gas refills, and put the missing towns on the list. <a href="#ch07">Chapter 07</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wop-open-k { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--water-deep); margin: 0 0 clamp(22px, 3vh, 34px); }
+  .wop-open { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(22px, 3vw, 44px); border-top: 1px solid var(--rule); padding-top: clamp(22px, 3vh, 34px); }
+  .wop-open li { display: flex; flex-direction: column; gap: 10px; }
+  .wop-open-n { font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.2rem); line-height: .9; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wop-open li:last-child .wop-open-n { color: var(--clay-deep); }
+  .wop-open-t { font-size: 1.02rem; line-height: 1.5; color: var(--ink-soft); max-width: 34ch; }
+  .wop-open-t a { border-bottom: 1px solid var(--rule); }
+  .wop-km { margin: clamp(40px, 6vh, 64px) 0 0; padding-top: clamp(22px, 3vh, 30px); border-top: 1px solid var(--rule); max-width: 72ch; }
+  .wop-km-h { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--water-deep); margin: 0 0 16px; }
+  .wop-km-list { margin: 0; padding: 0; list-style: none; counter-reset: km; }
+  .wop-km-list li { counter-increment: km; position: relative; padding: 12px 0 12px 2.4em; border-top: 1px solid var(--rule); font-size: 1.04rem; line-height: 1.55; color: var(--ink-soft); }
+  .wop-km-list li:first-child { border-top: 0; }
+  .wop-km-list li::before { content: counter(km); position: absolute; left: 0; top: 13px; font-family: var(--mono); font-size: .8rem; color: var(--water-deep); }
+  .wop-km-list strong { color: var(--ink); font-weight: 600; }
+  .wop-km-list a { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--ink-faint); border-bottom: 1px solid var(--rule); white-space: nowrap; margin-left: .3em; }
+  .wop-open-p { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.35; color: var(--ink); margin: clamp(30px, 5vh, 52px) 0 0; max-width: 40ch; }
+</style>

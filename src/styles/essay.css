@@ -603,3 +603,19 @@ button.cite:focus-visible {
 /* Suggested citation (Dec 2026 policy-brief frame) */
 .wop-cite { max-width: var(--col); margin-top: clamp(36px, 5vh, 56px); padding-top: 20px; border-top: 1px solid var(--rule); }
 .wop-cite p { font-family: var(--mono); font-size: .8rem; line-height: 1.7; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+/* Figures inside a dark chapter (Dec 2026; Air's case chapter carries one). */
+.wop-ch--dark .wop-fig-title { color: var(--paper); }
+.wop-ch--dark .wop-fig-sub,
+.wop-ch--dark .wop-fig-note { color: oklch(0.86 0.02 70); }
+.wop-ch--dark .wop-fig-src { color: oklch(0.76 0.02 70); }
+.wop-ch--dark .wop-fig .t-lab { fill: oklch(0.86 0.02 70); }
+.wop-ch--dark .wop-fig .t-lab.is-hi,
+.wop-ch--dark .wop-fig .t-val { fill: var(--paper); }
+.wop-ch--dark .wop-fig .t-ax,
+.wop-ch--dark .wop-fig .t-note { fill: oklch(0.78 0.02 70); }
+.wop-ch--dark .wop-fig .m-bar { fill: oklch(0.58 0.01 70); }
+.wop-ch--dark .wop-fig .m-bar.is-hi { fill: var(--water-light); }
+.wop-ch--dark .wop-fig .m-base,
+.wop-ch--dark .wop-fig .m-ref { stroke: oklch(0.78 0.02 70); }
+.wop-ch--dark .wop-fig a { color: oklch(0.95 0.05 75); }

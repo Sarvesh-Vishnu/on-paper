@@ -10,7 +10,7 @@
 // Only `live` rows link out.
 
 export type Status = 'live' | 'in-progress' | 'coming';
-export type Accent = 'water' | 'clay' | 'ink';
+export type Accent = 'water' | 'clay' | 'ink' | 'haze';
 
 interface EssayBase {
   /** Two-digit index, e.g. "01". */
@@ -37,6 +37,8 @@ export const accentColors: Record<Accent, { index: string; sep: string }> = {
   water: { index: 'var(--water-deep)', sep: 'var(--water-deep)' },
   clay: { index: 'var(--clay-deep)', sep: 'var(--clay)' },
   ink: { index: 'var(--ink-faint)', sep: 'var(--ink-faint)' },
+  // Air's ochre (its page re-points --water-deep to this value).
+  haze: { index: 'oklch(0.43 0.085 62)', sep: 'oklch(0.43 0.085 62)' },
 };
 
 export const volumeOne: Essay[] = [
@@ -51,9 +53,10 @@ export const volumeOne: Essay[] = [
   {
     n: '02',
     name: 'Air',
-    status: 'in-progress',
-    accent: 'ink',
-    dek: "The clean-air paper counts dust in cities. The smoke that harms most drifts over a plain no city owns.",
+    status: 'live',
+    accent: 'haze',
+    href: 'air/',
+    dek: 'The paper counts the fires the satellite sees. The air keeps the rest.',
   },
   {
     n: '03',

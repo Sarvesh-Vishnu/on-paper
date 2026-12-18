@@ -1,0 +1,65 @@
+---
+// 03 · The gap. Prose word for word from the Air draft ("In Reality"), with
+// its three charts redrawn as static SVG (wide + narrow).
+import Figure from '../water/charts/Figure.astro';
+import HBars from '../water/charts/HBars.astro';
+import { ladder, statePM, delhiAQI } from '../../data/air';
+const ladderRows = ladder.map((r) => ({ key: r.key, label: r.label, value: r.v, valueText: String(r.v), highlight: r.kind === 'paper' }));
+const ladderRef = { value: 40, lines: ['India’s legal limit, carried down to the air Indians breathe'] };
+const stateRows = statePM.map((r) => ({ key: r.label, label: r.label, value: r.pm, valueText: r.pm.toFixed(1), highlight: r.pm > 40 }));
+const stateRef = { value: 40, lines: ['India’s legal limit, 40 µg/m³'] };
+const aqiRows = delhiAQI.map((r) => ({ key: r.month, label: r.month + (r.month === 'Dec' ? '*' : ''), value: r.aqi, valueText: String(r.aqi), highlight: r.month === 'Dec' }));
+const aqiRef = { value: 301, lines: ['“Very poor” begins at 301'] };
+---
+
+<section id="ch03" class="wop-ch" data-screen-label="03 What Reaches the Lungs" aria-labelledby="ch03-h">
+  <div class="wop-wrap">
+    <header class="wop-head wop-rv" data-reveal>
+      <span class="wop-eyebrow">03 · The gap</span>
+      <h2 id="ch03-h" class="wop-h2">What Reaches the Lungs</h2>
+    </header>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>The number India chose for PM2.5 is lenient. In 2021 the World Health Organization halved its guideline to 5 micrograms per cubic metre. India’s limit of 40, unchanged since 2009, is eight times that, and looser than even the weakest of WHO’s interim targets (<a href="https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content" target="_blank" rel="noopener">WHO, 2021</a>).</p>
+    </div>
+    <Figure
+      id="fig-ladder"
+      title="India’s limit is 8 times WHO’s guideline, and looser than even WHO’s weakest target"
+      sub="Annual average PM2.5, micrograms per cubic metre. The bottom two bars are population-weighted satellite estimates."
+      note="Each grey step is a target WHO set on the way to its guideline. India’s legal line sits beyond all of them, and Delhi’s air carries more than twice India’s limit."
+      source="WHO Global Air Quality Guidelines 2021; CPCB NAAQS 2009; AQLI India fact sheet 2025 · annual PM2.5, µg/m³"
+      table={{ caption: 'India’s limit is 8 times WHO’s guideline, and looser than even WHO’s weakest target', head: ["Line or measure", "PM2.5, \u00b5g/m\u00b3"], rows: ladder.map((r) => [r.label, String(r.v)]) }}
+    >
+      <HBars cls="v-wide" rows={ladderRows} max={90} width={720} mode="side" labelW={250} font={13.5} barH={20} gap={12} ref={ladderRef} ariaLabel="India’s PM2.5 limit is 8 times WHO’s guideline" />
+      <HBars cls="v-narrow" rows={ladderRows} max={90} width={340} mode="stack" valueW={58} font={12.5} barH={14} gap={12} ref={ladderRef} ariaLabel="India’s PM2.5 limit is 8 times WHO’s guideline" />
+    </Figure>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>Even the lenient line is not met. Every Indian breathes air worse than WHO’s guideline, and nearly half breathe air worse than India’s own (<a href="https://aqli.epic.uchicago.edu/files/India%20FactSheet_2025_IndiaWV.pdf" target="_blank" rel="noopener">AQLI, 2025</a>). The India State-Level Disease Burden Initiative, a collaboration that includes the Indian Council of Medical Research, linked more than one death in six in India in 2019 to air pollution (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7805008/" target="_blank" rel="noopener">Lancet Planetary Health</a>).</p>
+    </div>
+    <Figure
+      id="fig-states"
+      title="In 10 states and UTs the air is worse than India’s legal limit, and none meets WHO’s"
+      sub="Annual PM2.5 in 2023, population-weighted satellite estimate, µg/m³"
+      note="Every state and union territory sits right of WHO’s line, even Ladakh. Seven of the ten past India’s own limit lie along the northern plain."
+      source="AQLI India fact sheet 2025 (2023 data) · 37 regions; Daman and Diu and Dadra and Nagar Haveli, merged in 2020, are listed apart"
+      table={{ caption: 'In 10 states and UTs the air is worse than India’s legal limit, and none meets WHO’s', head: ["State or UT", "PM2.5, \u00b5g/m\u00b3", "Years gained at WHO\u2019s line"], rows: statePM.map((r) => [r.label, r.pm.toFixed(1), r.yrs.toFixed(1)]) }}
+    >
+      <HBars cls="v-wide" rows={stateRows} max={90} width={720} mode="side" labelW={190} font={13.5} barH={12} gap={5} ref={stateRef} ariaLabel="PM2.5 by state and union territory, 2023" />
+      <HBars cls="v-narrow" rows={stateRows} max={90} width={340} mode="side" labelW={150} valueW={58} font={12.5} barH={10} gap={5} ref={stateRef} ariaLabel="PM2.5 by state and union territory, 2023" />
+    </Figure>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>Picture the northern plain, from Punjab to West Bengal, as one room. Every winter it gets a lid. On the afternoon of 12 November this year, the layer of air that Delhi’s pollution can mix into was about 400 metres deep, down from 1,400 two days earlier (<a href="https://www.outlookindia.com/national/delhi-aqi-today-severe-402-toxic-haze-iit-delhi-488-farm-fire-smoke" target="_blank" rel="noopener">Outlook</a>). Punjab’s groundwater law of 2009 and Haryana’s twin did what they were written to do: by pushing planting later, they moved the peak of burning into the colder, stiller weeks when the lid comes down (<a href="https://www.iamrenew.com/wp-content/uploads/2019/08/Tradeoffs-between-groundwater-conservation-and-air-pollution-from-agricultural-fires-in-northwest-India.pdf" target="_blank" rel="noopener">Nature Sustainability, 2019</a>). Whatever the room burns stays in the room.</p>
+      <p class="wop-rv" data-reveal>And the lid stays down after the fires go out. In the first four weeks of December 2025, with farm fires down to 0.2 per cent of Delhi’s PM2.5, the city’s air was dirtier than its average across October and November (<a href="https://www.cseindia.org/Year-end-Post-stubble-pollution-Dec2025.pdf" target="_blank" rel="noopener">CSE</a>).</p>
+    </div>
+    <Figure
+      id="fig-delhi"
+      title="Delhi’s December was nearly as bad as November, with farm fires almost gone"
+      sub="Monthly average of daily AQI, 2025. In December farm fires were 0.2% of Delhi’s PM2.5 (CSE)."
+      note="Delhi’s air commission put December’s average down to “absolutely still” winds. The fires were nearly out. The lid was down."
+      source="CAQM month-wise averages via PIB, 31 December 2025; GRAP schedule, CAQM · 12 months; * December published on 31 December, so it may not cover the whole month"
+      table={{ caption: 'Delhi’s December was nearly as bad as November, with farm fires almost gone', head: ["Month", "Average AQI"], rows: delhiAQI.map((r) => [r.month, String(r.aqi)]) }}
+    >
+      <HBars cls="v-wide" rows={aqiRows} max={420} width={720} mode="side" labelW={80} font={13.5} barH={14} gap={6} ref={aqiRef} ariaLabel="Delhi monthly average AQI, 2025" />
+      <HBars cls="v-narrow" rows={aqiRows} max={420} width={340} mode="side" labelW={150} valueW={58} font={12.5} barH={10} gap={6} ref={aqiRef} ariaLabel="Delhi monthly average AQI, 2025" />
+    </Figure>
+  </div>
+</section>

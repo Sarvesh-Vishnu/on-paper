@@ -1,0 +1,41 @@
+---
+// 01 · The case: After the Satellite. Prose word for word from the Air draft
+// (Claude Doc "On Paper — Volume I", tab 02, rev 39), generated from the doc
+// so every inline source link survives. Dark section, as Water's case is.
+import Figure from '../water/charts/Figure.astro';
+import HBars from '../water/charts/HBars.astro';
+import { fireSeasons } from '../../data/air';
+const fireRows = fireSeasons.map((r) => ({ key: r.year, label: r.year + ' season', value: r.fires, valueText: r.fires.toLocaleString('en-IN'), highlight: r.year === '2025' }));
+const fireAria = 'Punjab’s counted farm fires fell 94% from the 2020 season to 2025';
+---
+
+<section id="ch01" class="wop-ch wop-ch--dark" data-wopdark data-screen-label="01 After the Satellite" aria-labelledby="ch01-h">
+  <div class="wop-wrap">
+    <header class="wop-head wop-rv" data-reveal>
+      <span class="wop-eyebrow">01 · The case</span>
+      <h2 id="ch01-h" class="wop-h2">After the Satellite</h2>
+    </header>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>In a paddy field in Punjab, a farmer waits for five o’clock. His rice came off late, as it has most years since the state pushed planting back to save its groundwater (<a href="https://www.iamrenew.com/wp-content/uploads/2019/08/Tradeoffs-between-groundwater-conservation-and-air-pollution-from-agricultural-fires-in-northwest-India.pdf" target="_blank" rel="noopener">Nature Sustainability, 2019</a>). The wheat has to go in behind it. He has heard that the satellite which counts farm fires crosses in the early afternoon. So he waits until it has gone, and then he strikes the match.</p>
+      <p class="wop-rv" data-reveal>He is a composite, never counterfeit. A study by India’s own space agency finds that the peak hour of burning in northwest India moved from about half past one in 2020 to about five in 2024 (<a href="https://www.tribuneindia.com/news/india/reduced-farm-fire-claims-misleading-farmers-evading-satellites-isro-study/amp" target="_blank" rel="noopener">ISRO study, via The Tribune</a>). A NASA scientist, reading a Korean weather satellite that looks every ten minutes, finds most fires now lit between four and six in the evening (<a href="https://science.nasa.gov/earth/earth-observatory/new-timing-for-stubble-burning-in-india" target="_blank" rel="noopener">NASA Earth Observatory</a>). Between 2020 and 2025, Punjab’s official fire count fell by 94 per cent (<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1981276" target="_blank" rel="noopener">PIB</a>; <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197201&amp;reg=3&amp;lang=1" target="_blank" rel="noopener">PIB</a>). The smoke did not read the count.</p>
+    </div>
+    <Figure
+      id="fig-fires"
+      title="Punjab’s counted fires fell 94% in five years; the burning moved later in the day"
+      sub="Paddy-stubble fires detected by satellite, 15 September to 30 November each season"
+      note="Peak burning hour in northwest India moved from about 1:30 pm in 2020 to about 5 pm in 2024, after the afternoon satellite has passed (ISRO study)."
+      source="MoEFCC via PIB (2020–2023, 2025); Lok Sabha reply via AIR (2024); ISRO study via The Tribune · 6 seasons"
+      table={{ caption: 'Punjab’s counted fires fell 94% in five years; the burning moved later in the day', head: ["Season", "Fires counted"], rows: fireSeasons.map((r) => [r.year, r.fires.toLocaleString('en-IN')]) }}
+    >
+      <HBars cls="v-wide" rows={fireRows} max={90000} width={720} mode="side" labelW={150} font={13.5} barH={20} gap={12} ref={undefined} ariaLabel={fireAria} />
+      <HBars cls="v-narrow" rows={fireRows} max={90000} width={340} mode="side" labelW={150} valueW={58} font={12.5} barH={14} gap={12} ref={undefined} ariaLabel={fireAria} />
+    </Figure>
+    <div class="wop-prose">
+      <p class="wop-rv" data-reveal>On that all-day satellite, the burning did fall from its 2021 to 2023 peak. But 2025 still had more fires than 2020, the year the official fall is measured from (<a href="https://science.nasa.gov/earth/earth-observatory/new-timing-for-stubble-burning-in-india" target="_blank" rel="noopener">NASA</a>).</p>
+      <p class="wop-rv" data-reveal>In Indian hospital studies, four or five in every ten people with lung cancer never smoked (<a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11328770/fullTextXML" target="_blank" rel="noopener">review, 2024</a>), and nobody can yet say how many of those cancers the air wrote. As a data scientist, I work by an old rule: a number you reward will be produced, whether or not the thing behind it is. I can buy back some of my air, with a job indoors and the money for a purifier, and so, probably, can you. The farmer’s children cannot.</p>
+    </div>
+    <blockquote class="wop-thesis wop-rv" data-reveal>
+      <p>India’s clean-air paper does not fail for being ignored. It fails for being obeyed: it counts dust in 130 cities, while the smoke that kills, from every field, stove, exhaust and chimney, settles over a plain that no city owns.</p>
+    </blockquote>
+  </div>
+</section>

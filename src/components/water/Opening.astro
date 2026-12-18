@@ -9,7 +9,7 @@ const dashboard = 'https://ejalshakti.gov.in/jjmreport/JJMIndia.aspx';
 
 <section id="opening" data-screen-label="Opening" style="padding:clamp(64px,10vh,120px) var(--gut)">
   <div style="max-width:var(--maxw);margin:0 auto">
-    <p class="wop-open-k wop-rv" data-reveal>What the paper counts, and what it doesn’t</p>
+    <p class="wop-open-k wop-rv" data-reveal>At a glance · what the paper counts, and what it doesn’t</p>
     <ol class="wop-open wop-rv" data-reveal>
       <li>
         <span class="wop-open-n">82.67%</span>
@@ -25,6 +25,18 @@ const dashboard = 'https://ejalshakti.gov.in/jjmreport/JJMIndia.aspx';
       </li>
     </ol>
     <p class="wop-open-p wop-rv" data-reveal>I wrote this essay about the distance between the first number and the last.</p>
+
+    <div class="wop-km wop-rv" data-reveal>
+      <h2 class="wop-km-h">Key messages</h2>
+      <ol class="wop-km-list">
+        <li><strong>India counts connections, not water.</strong> The mission reports a tap in more than four rural homes in five, but its dashboard shows no litres, no hours and no test at the tap. <a href="#ch03">Chapter 03</a></li>
+        <li><strong>Its own survey and its auditors say less reaches people.</strong> Even in villages already reported fully tapped, at most 76% of homes get enough water, on schedule, safe to drink; auditors found coverage overstated in Maharashtra and Chhattisgarh. <a href="#ch03">Chapter 03</a></li>
+        <li><strong>The shortfall has causes you can name.</strong> The paper pays for what it counts, treats groundwater as private property, writes river plans no one can check, and gave a different Indore death toll each time the count changed hands. <a href="#ch04">Chapter 04</a></li>
+        <li><strong>Water rules have worked when they named a checkable act.</strong> The Supreme Court’s orders to Kanpur’s tanneries were followed by a cleaner river and fewer infant deaths downstream, and the study’s authors think it’s because people could watch the orders being carried out. <a href="#ch05">Chapter 05</a></li>
+        <li><strong>The decade’s big programmes were launched without a way to measure their effect.</strong> The best evidence on Jal Jeevan Mission, Swachh Bharat and Atal Bhujal is associational, uncontrolled or self-reported. <a href="#ch06">Chapter 06</a></li>
+        <li><strong>There’s still time to fix that.</strong> Report the litres, write a minimum into law, fund repairs after 2028, build an evaluation into JJM 2.0, and let villages refuse to certify a dry tap. <a href="#ch07">Chapter 07</a></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -36,5 +48,13 @@ const dashboard = 'https://ejalshakti.gov.in/jjmreport/JJMIndia.aspx';
   .wop-open li:last-child .wop-open-n { color: var(--clay-deep); }
   .wop-open-t { font-size: 1.02rem; line-height: 1.5; color: var(--ink-soft); max-width: 34ch; }
   .wop-open-t a { border-bottom: 1px solid var(--rule); }
+  .wop-km { margin: clamp(40px, 6vh, 64px) 0 0; padding-top: clamp(22px, 3vh, 30px); border-top: 1px solid var(--rule); max-width: 72ch; }
+  .wop-km-h { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--water-deep); margin: 0 0 16px; }
+  .wop-km-list { margin: 0; padding: 0; list-style: none; counter-reset: km; }
+  .wop-km-list li { counter-increment: km; position: relative; padding: 12px 0 12px 2.4em; border-top: 1px solid var(--rule); font-size: 1.04rem; line-height: 1.55; color: var(--ink-soft); }
+  .wop-km-list li:first-child { border-top: 0; }
+  .wop-km-list li::before { content: counter(km); position: absolute; left: 0; top: 13px; font-family: var(--mono); font-size: .8rem; color: var(--water-deep); }
+  .wop-km-list strong { color: var(--ink); font-weight: 600; }
+  .wop-km-list a { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--ink-faint); border-bottom: 1px solid var(--rule); white-space: nowrap; margin-left: .3em; }
   .wop-open-p { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.35; color: var(--ink); margin: clamp(30px, 5vh, 52px) 0 0; max-width: 40ch; }
 </style>

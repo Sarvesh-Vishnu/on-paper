@@ -95,13 +95,13 @@ const pillProgress =
         </h1>
         <div style="display:flex;flex-wrap:wrap;gap:1.6em 2.6em;align-items:baseline;margin-top:clamp(28px,4.5vh,56px)">
           <p style="animation:wopUp .9s cubic-bezier(.2,.6,.2,1) .16s both;max-width:56ch;font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--ink-soft);margin:0">
-            Every essential thing is promised on paper — as a right, a law, a mission, a master plan. This is a series
-            about the <em style="font-family:var(--serif);font-style:italic;font-size:1.1em;color:var(--ink)">distance</em> between
-            what the paper says and what actually reaches you. Each essay takes one resource, reads what India has
-            promised about it, and measures what arrives.
+            Every essential thing is promised on paper: a right, a law, a mission, a master plan. I write about
+            the <em style="font-family:var(--serif);font-style:italic;font-size:1.1em;color:var(--ink)">distance</em> between
+            what the paper says and what actually reaches you. Each essay takes one thing you can’t live without, reads
+            what India has promised about it, and goes looking for what arrives.
           </p>
           <p style="animation:wopUp .9s cubic-bezier(.2,.6,.2,1) .24s both;align-self:flex-end;font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);line-height:1.7">
-            Essay one is live<br />↓ begin with water
+            Essay one is live<br />five more on my desk<br />↓ begin with water
           </p>
         </div>
       </div>
@@ -130,12 +130,14 @@ const pillProgress =
               The paper counts the tap. Nobody counts the water.
             </p>
             <p style="font-size:1rem;line-height:1.6;color:var(--ink-soft);margin:0 0 30px;max-width:52ch">
-              India now reports a tap in more than four rural homes in five. I wanted to
-              know what comes out of them. The essay reads the promise, the government’s own surveys and audits, a death toll in Indore that changed with each
-              count, and the studies that show which water policies worked. It ends with what you can check this week.
+              India now reports a tap in more than four rural homes in five. I wanted to know what comes out of them, so
+              I read the promise, the government’s own surveys and audits, a death toll in Indore that changed with each
+              count, and the studies that show which water policies have worked. It ends with something you can check
+              this week.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center">
               <a href={liveHref} class="btn-read">Read the essay →</a>
+              <span style="font-family:var(--mono);font-size:.74rem;color:var(--ink-faint)">By Sarvesh Vishnu · about 20 minutes</span>
             </div>
           </div>
           {
@@ -174,14 +176,15 @@ const pillProgress =
             One resource at a time.
           </h2>
           <p style="font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.45;color:var(--ink)">
-            Every essay names a thing India has promised on paper, then measures the distance to what actually arrives.
-            Water is the first. The next essays will appear here when they are ready.
+            Each essay names something India has promised on paper and goes looking for what actually arrives. Water is
+            ready to read. The other five are on my desk; here’s what each one is about, and they’ll open here as I
+            finish them.
           </p>
         </div>
 
         <div style="border-top:1px solid var(--rule)">
           {
-            volumeOne.filter((e) => e.status === 'live').map((e) => {
+            volumeOne.map((e) => {
               const c = accentColors[e.accent];
               const Title = (
                 <div style="min-width:0">
@@ -204,11 +207,11 @@ const pillProgress =
                 );
               }
               return (
-                <div style={rowStyle}>
+                <div style={rowStyle} class="vol-soon" aria-label={`${e.name} on Paper, ${e.status === 'in-progress' ? 'in draft' : 'researching'}: ${e.dek}`}>
                   <span style={`font-family:var(--mono);font-size:.82rem;color:${c.index}`}>{e.n}</span>
                   {Title}
                   <span style={e.status === 'in-progress' ? pillProgress : pillComing}>
-                    {e.status === 'in-progress' ? 'In progress' : 'Coming'}
+                    {e.status === 'in-progress' ? 'In draft' : 'Researching'}
                   </span>
                 </div>
               );
@@ -229,7 +232,7 @@ const pillProgress =
       <div style="max-width:var(--maxw);margin:0 auto">
         <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--water-light)">On Paper · the series</span>
         <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.0;margin:14px 0 0;max-width:20ch;color:var(--paper)">
-          On paper, a promise.<br /><span style="font-style:italic;color:var(--water-light)">This is where it’s kept — or broken.</span>
+          On paper, a promise.<br /><span style="font-style:italic;color:var(--water-light)">This is where it’s kept, or broken.</span>
         </h2>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(40px,6vh,64px);border-top:1px solid oklch(1 0 0 /0.14);padding-top:38px">
@@ -241,15 +244,15 @@ const pillProgress =
           <div>
             <h3 style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--water-light);margin:0 0 14px">The method</h3>
             <p style="color:oklch(0.85 0.02 240);font-size:.9rem;line-height:1.6;margin:0">
-              Each essay opens with one person, reads the promise on paper, measures what arrives, sorts the evidence by
-              how strong its design is, and ends with something a reader can do. Every figure links to its source.
+              Each essay starts with one person, reads the promise, measures what arrives, and grades the evidence by how
+              it was produced. It ends with something you can do. Every figure links to a page I opened.
             </p>
           </div>
         </div>
 
         <p style="font-family:var(--mono);font-size:.7rem;line-height:1.7;color:oklch(0.62 0.02 240);margin:40px 0 0;max-width:92ch">
-          On Paper — an essay series with India as its centrepiece. Figures are drawn from public data and reporting;
-          each essay carries its own sources and notes. Routes and visuals are schematic. Built, candidly, with AI.
+          On Paper is an essay series by Sarvesh Vishnu, with India at its centre. Every figure links to its source, and
+          each essay carries its own methods and notes. Built, candidly, with AI.
         </p>
       </div>
     </footer>

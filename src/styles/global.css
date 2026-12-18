@@ -196,3 +196,8 @@ a:focus-visible,
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+/* Upcoming essays on the hub (Dec 2026): shown, not links. Dimmed so they
+   read as "not yet" beside the live row. */
+.vol-soon { cursor: default; }
+.vol-soon h3 { opacity: .72; }

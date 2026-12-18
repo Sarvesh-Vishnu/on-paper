@@ -21,13 +21,15 @@ const canonical = Astro.site ? new URL(`${base}water/`, Astro.site).href : `${ba
 // reaches (#opening); Neer and the Source to Tap page were folded into one
 // state lookup inside chapter 03 (#your-state).
 const chapters = [
-  { id: 'ch01', n: '01', title: 'The Smell in the Tap' },
-  { id: 'ch02', n: '02', title: 'On Paper' },
-  { id: 'ch03', n: '03', title: 'In Reality' },
-  { id: 'ch04', n: '04', title: 'The Bad' },
-  { id: 'ch05', n: '05', title: 'The Good' },
-  { id: 'ch06', n: '06', title: 'How We Know' },
-  { id: 'ch07', n: '07', title: 'What We Can Do' },
+  { id: 'opening', n: '—', title: 'At a glance and key messages' },
+  { id: 'ch01', n: '01', title: 'The case: The Smell in the Tap' },
+  { id: 'ch02', n: '02', title: 'What the Paper Promises' },
+  { id: 'ch03', n: '03', title: 'What Reaches the Tap' },
+  { id: 'ch04', n: '04', title: 'Why the Paper Falls Short' },
+  { id: 'ch05', n: '05', title: 'When the Paper Has Worked' },
+  { id: 'ch06', n: '06', title: 'How Strong the Evidence Is' },
+  { id: 'ch07', n: '07', title: 'What Should Change' },
+  { id: 'methods', n: '—', title: 'How I made this' },
   { id: 'ledger', n: '—', title: 'The Ledger and sources' },
 ];
 
@@ -38,9 +40,10 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Water on Paper',
+  author: { '@type': 'Person', name: 'Sarvesh Vishnu' },
   url: canonical,
   description,
-  dateModified: '2026-12-02',
+  dateModified: '2026-12-18',
   inLanguage: 'en',
   image: Astro.site ? new URL(`${base}og/water.png`, Astro.site).href : `${base}og/water.png`,
   isPartOf: {

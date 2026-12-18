@@ -599,3 +599,7 @@ button.cite:focus-visible {
 .wop-steps ul > li > p {
   margin: 0;
 }
+
+/* Suggested citation (Dec 2026 policy-brief frame) */
+.wop-cite { max-width: var(--col); margin-top: clamp(36px, 5vh, 56px); padding-top: 20px; border-top: 1px solid var(--rule); }
+.wop-cite p { font-family: var(--mono); font-size: .8rem; line-height: 1.7; color: var(--ink-soft); overflow-wrap: anywhere; }

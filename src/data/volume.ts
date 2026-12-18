@@ -3,8 +3,10 @@
 //
 // Status → affordance mapping (rendered in index.astro):
 //   live         → the whole row is a link, with a "Read →" affordance
-//   in-progress  → clay "In progress" pill (not a link)
-//   coming       → outline "Coming" pill (not a link)
+//   in-progress  → clay "In draft" pill (not a link)
+//   coming       → outline "Researching" pill (not a link)
+// Dec 2026: upcoming rows are shown (not clickable) with a one-line idea
+// from each draft's thesis, with no figures from unpublished drafts.
 // Only `live` rows link out.
 
 export type Status = 'live' | 'in-progress' | 'coming';
@@ -49,36 +51,36 @@ export const volumeOne: Essay[] = [
   {
     n: '02',
     name: 'Air',
-    status: 'coming',
+    status: 'in-progress',
     accent: 'ink',
-    dek: 'On paper, clean air is a national mission. In reality, a season when the sky turns to smoke.',
+    dek: "The clean-air paper counts dust in cities. The smoke that harms most drifts over a plain no city owns.",
   },
   {
     n: '03',
     name: 'Oil',
     status: 'in-progress',
     accent: 'clay',
-    dek: 'On paper, a price at the pump. In reality, a dependency priced into everything you eat and buy.',
+    dek: "The paper counts the connection and the price at the pump, then loses count of what a family keeps buying.",
   },
   {
     n: '04',
     name: 'Grain',
-    status: 'coming',
+    status: 'in-progress',
     accent: 'ink',
-    dek: 'On paper, the right to food. In reality, the ration that does — or doesn’t — arrive.',
+    dek: "The paper counts the grain handed out, and has stopped counting what it does in a child’s body.",
   },
   {
     n: '05',
     name: 'Blood',
-    status: 'coming',
+    status: 'in-progress',
     accent: 'ink',
-    dek: 'On paper, the right to health. In reality, the distance to the nearest working hospital.',
+    dek: "The paper counts cards and admissions, not whether a doctor, a medicine or a safe unit of blood is within reach.",
   },
   {
     n: '06',
     name: 'Ink',
     status: 'coming',
     accent: 'ink',
-    dek: 'On paper, education is a fundamental right. In reality, what a child can actually read.',
+    dek: "The paper counts the child enrolled, not the child who can read.",
   },
 ];
